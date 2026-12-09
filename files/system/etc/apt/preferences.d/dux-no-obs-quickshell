@@ -1,5 +1,0 @@
-# Dux Labs says their OBS quickshell for Debian is deprecated and to use
-# Debian's (trixie-backports) instead. This stops apt from swapping to the OBS one.
-Package: quickshell quickshell-git
-Pin: origin download.opensuse.org
-Pin-Priority: -1

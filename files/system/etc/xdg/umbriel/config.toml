@@ -1,5 +1,5 @@
 # /etc/xdg/umbriel/config.toml  (installed by debian-umbriel: files/system/etc/xdg/umbriel/)
-# Umbriel with Dux Shell. Mirrors my Niri setup.
+# Umbriel with Noctalia shell. Mirrors my Niri setup.
 # Docs: https://docs.noctalia.dev/umbriel/
 # Check after editing:  umbriel config validate
 #
@@ -23,8 +23,9 @@ files = [
      ]
 
 # ─── General ───────────────────────────────────────────────
-# Dux Shell starts itself through systemd, so nothing to autostart here.
+# Noctalia starts with Umbriel (docs.noctalia.dev/noctalia/compositor-settings/umbriel/)
 [general]
+autostart = ["noctalia"]
 mod_key = "Super"
 show_cheatsheet = false          # like Niri's skip-at-startup
 honor_restored_maximize = false  # like Niri's open-maximized-to-edges false
@@ -59,8 +60,7 @@ default_extent_fraction = 0.34
 center_underfull_strip = true    # like always-center-single-column
 
 # ─── Look ──────────────────────────────────────────────────
-# Dux can't theme Umbriel, so borders use neutral greys that
-# suit any wallpaper or Dux colour scheme.
+# Borders use neutral greys that suit any wallpaper or colour scheme.
 [appearance]
 prefer_no_csd = true
 border_width = 1

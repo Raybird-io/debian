@@ -20,7 +20,7 @@ mapfile -t PKGS < <(read_list "$REPO_DIR/packages/base.txt")
 check_pkgs "${PKGS[@]}"
 apt_install "${PKGS[@]}"
 
-log "Let NetworkManager run the network (Dux's network menu needs it)"
+log "Let NetworkManager run the network (the shell's network menu needs it)"
 # The Debian installer puts your network card in /etc/network/interfaces, and NetworkManager
 # ignores anything listed there (NetworkManager.conf, [ifupdown] managed=false).
 # Keep only loopback there; the connection stays up now and NetworkManager takes over on reboot.

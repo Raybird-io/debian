@@ -32,6 +32,8 @@ pipewire-alsa
 wireplumber
 # Bluetooth audio (headphones). PipeWire only recommends it, and this repo skips recommends.
 libspa-0.2-bluetooth
+# Real-time priority for audio (PipeWire logs RTKit errors without it; only "recommended")
+rtkit
 
 # Portals and passwords (oo7 isn't packaged in Debian, GNOME Keyring replaces it)
 xdg-desktop-portal
@@ -41,13 +43,9 @@ libpam-gnome-keyring
 
 # Apps used by my keybinds and rules
 ptyxis
-cliphist
 wl-clipboard
 
-# Dux Shell: keeps your profile picture (Dux docs list it as optional)
-accountsservice
-
-# Login screen (Dux Greeter runs on greetd)
+# Login screen (Noctalia Greeter runs on greetd)
 greetd
 
 # App store: apt apps (via PackageKit) and Flatpaks in one place.

@@ -9,7 +9,7 @@ echo "Versions"
 info "Kernel: $(uname -r)"
 info "Mesa:   $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers 2>/dev/null || echo 'not installed')"
 info "Umbriel: $(dpkg-query -W -f='${Version}' umbriel 2>/dev/null || echo 'not installed')"
-info "Dux Shell: $(dpkg-query -W -f='${Version}' dms 2>/dev/null || echo 'not installed')"
+info "Noctalia: $(dpkg-query -W -f='${Version}' noctalia 2>/dev/null || echo 'not installed')"
 
 if command -v vulkaninfo >/dev/null; then
   vulkaninfo --summary 2>/dev/null | grep -q 'RADV' && ok "Vulkan: AMD RADV driver" || bad "Vulkan: RADV not found"
@@ -45,7 +45,9 @@ echo "Desktop (one tool per job)"
 for p in umbriel gtk gnome-keyring; do
   compgen -G "/usr/share/xdg-desktop-portal/portals/$p*.portal" >/dev/null && ok "Portal: $p" || bad "Portal missing: $p"
 done
-[ -e /etc/systemd/user/umbriel-session.target.wants/dms.service ] && ok "Dux Shell starts with Umbriel" || bad "Dux Shell not hooked to umbriel-session.target"
+grep -q 'autostart = \["noctalia"\]' /etc/xdg/umbriel/config.toml && ok "Noctalia starts with Umbriel" || bad "Noctalia not in Umbriel's autostart"
+grep -q noctalia-greeter-session /etc/greetd/config.toml 2>/dev/null && ok "Login screen: Noctalia Greeter" || bad "greetd not set to Noctalia Greeter"
+command -v xwayland-satellite >/dev/null && ok "xwayland-satellite installed (Windows/X11 games)" || bad "xwayland-satellite missing"
 nmcli -t -f DEVICE,STATE device 2>/dev/null | grep -q ':connected' && ok "NetworkManager manages the network" || bad "NetworkManager isn't managing a connection"
 systemctl is-active -q bluetooth && ok "Bluetooth running" || bad "Bluetooth not running"
 bluetoothctl list 2>/dev/null | grep -q Controller && ok "Bluetooth adapter found" || bad "No Bluetooth adapter (BIOS, or missing firmware: see README)"
