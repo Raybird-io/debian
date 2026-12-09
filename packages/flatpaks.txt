@@ -9,5 +9,6 @@ it.mijorus.gearlever
 # DistroShelf: manage distrobox containers in a window (uses distrobox from Debian)
 com.ranfdev.DistroShelf
 
+# Web browser (default for links, PDFs, images) and Flatpak permissions editor
 org.mozilla.firefox
 com.github.tchx84.Flatseal

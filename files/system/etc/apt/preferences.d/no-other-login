@@ -1,0 +1,5 @@
+# Recommended packages are installed. This makes sure none of them can bring in
+# another login screen or shell: Umbriel + Dux stay the only desktop.
+Package: gdm3 sddm lightdm lxdm slim noctalia* luciole*
+Pin: version *
+Pin-Priority: -1

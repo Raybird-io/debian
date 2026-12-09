@@ -1,0 +1,5 @@
+# Dux's updater (dms system update) handles apt + Flatpak.
+# GNOME Software stays for installing apps and firmware, but stops downloading
+# updates in the background so the two don't fight over the apt lock.
+[org.gnome.software]
+download-updates=false

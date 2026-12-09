@@ -54,6 +54,7 @@ if [ -e /etc/profile.d/zz-umbriel-on-tty1.sh ]; then ok "Login: text login on tt
 elif systemctl is-enabled -q greetd 2>/dev/null; then ok "Login: greetd enabled ($(grep -m1 '^command' /etc/greetd/config.toml 2>/dev/null))"
 else bad "No login method set up (sudo ./install.sh 45-login)"; fi
 command -v xwayland-satellite >/dev/null && ok "xwayland-satellite installed (Windows/X11 games)" || bad "xwayland-satellite missing"
+dpkg -s qt6-wayland libxcb-cursor0 >/dev/null 2>&1 && ok "Qt Wayland support installed" || bad "qt6-wayland or libxcb-cursor0 missing (Qt apps won't start)"
 nmcli -t -f DEVICE,STATE device 2>/dev/null | grep -q ':connected' && ok "NetworkManager manages the network" || bad "NetworkManager isn't managing a connection"
 systemctl is-active -q bluetooth && ok "Bluetooth running" || bad "Bluetooth not running"
 bluetoothctl list 2>/dev/null | grep -q Controller && ok "Bluetooth adapter found" || bad "No Bluetooth adapter (BIOS, or missing firmware: see README)"

@@ -30,7 +30,7 @@ pipewire
 pipewire-pulse
 pipewire-alsa
 wireplumber
-# Bluetooth audio (headphones). PipeWire only recommends it, and this repo skips recommends.
+# Bluetooth audio (headphones). Only a Recommends of PipeWire; listed so it's never missed.
 libspa-0.2-bluetooth
 # Real-time priority for audio (PipeWire logs RTKit errors without it; only "recommended")
 rtkit
@@ -62,6 +62,18 @@ gnome-software-plugin-fwupd
 # AppImages need FUSE 2; it works alongside FUSE 3 (docs.appimage.org).
 fuse3
 libfuse2t64
+
+# Qt apps on Wayland (Btrfs Assistant, qt6ct...). Only "recommended" by Qt, so add them.
+# libxcb-cursor0 = Qt fallback through XWayland.
+qt6-wayland
+libxcb-cursor0
+# Icons for GTK apps (normally pulled in as a recommend)
+adwaita-icon-theme
+
+# Extra image formats (AVIF, JXL, HEIF...) for Qt and Dux apps
+kimageformat6-plugins
+# Lets the desktop manage printers without root (Dux printer settings)
+cups-pk-helper
 
 # Fonts
 fonts-noto-core

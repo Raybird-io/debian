@@ -11,5 +11,5 @@ fi
 check_pkgs steam-installer steam-devices
 # Run with prompts on, so you can read and accept the Steam licence yourself.
 # --install-recommends: Debian's steam-libs lists many runtime libraries (64 + 32-bit)
-# as Recommends, which this repo otherwise skips. Mesa is already from backports (step 10).
+# as Recommends; kept explicit so Steam gets them whatever apt's default is.
 DEBIAN_FRONTEND=readline apt-get install -y --install-recommends steam-installer steam-devices

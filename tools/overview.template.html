@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debian Umbriel recipe</title>
+<meta name="claude:search" content="A one-page overview of a Debian 13 install recipe for a gaming desktop with the Umbriel compositor and the Dux shell. It shows every install step as a route of numbered stations, then ruled tables of packages, services, settings, default apps, portals, security options and the update setup. Similar to a build sheet or a declarative system spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference sheet to keep track of a system
+   IDEA a planning office build sheet: the install as a numbered route, then ruled schedules
+   PICTURE the route of install steps, stations in order, each with what it installs
+   COLOUR stone ground, black ink, brick for the route and what matters, white panels
+   TYPE Schibsted Grotesk 700 for titles, Schibsted Grotesk for text
+   LAYOUT title and figures across the top, route full width beneath, tables below; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5d5750,#a8a198);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cdc8c0,#3a3530);--brick:light-dark(#c8371e,#e5583d);--chip:light-dark(#f2efea,#2b2724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.lede{font-size:17px;max-width:62ch;margin:0;color:var(--soft)}
+.sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--panel);padding:12px 14px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:700;white-space:nowrap}
+.figs b.w{font-size:20px;padding-block:6px}
+.figs span{font-size:13px;color:var(--soft)}
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));row-gap:22px}
+.route li{position:relative;padding:0 8px 0 0}
+.route li::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:var(--brick)}
+.route li:last-child::before{right:auto;width:46px}
+.route a{position:relative;display:block;color:inherit;text-decoration:none;border-radius:6px;padding-bottom:4px}
+.route a:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.dot{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--panel);border:4px solid var(--brick);font-weight:700;font-size:15px;transition:transform .15s}
+.route a:hover .dot{transform:scale(1.08)}
+.route strong{display:block;margin-top:8px;font-size:15px;line-height:1.2}
+.route small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;font-weight:500;color:var(--soft);border-bottom:2px solid var(--ink)}
+.n{font-weight:700;color:var(--brick);white-space:nowrap}
+.scroll{overflow-x:auto}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
+.chips code{background:var(--chip);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;font-size:13px}
+.g{font-size:13px;color:var(--soft);margin:0}
+details summary{cursor:pointer;color:var(--brick);font-size:14px;font-weight:500;min-height:28px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
+.panel h3{margin:0 0 6px;font-size:18px}
+.panel p{margin:0 0 10px}
+.mark{border-left:4px solid var(--brick);padding-left:14px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:14px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.sec+.sec{border-top:1px solid var(--rule)}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .route{grid-template-columns:minmax(0,1fr);row-gap:0;border-left:4px solid var(--brick);margin-left:21px}
+ .route li{padding:0 0 14px}.route li::before{display:none}
+ .route a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 12px;margin-left:-25px}
+ .route .dot{grid-row:span 2}.route strong{margin-top:6px}.route small{grid-column:2}
+ table{font-size:14px}th,td{padding:8px 6px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+ .stack td{display:block;border:0;padding:2px 6px}
+ .stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}
+ .stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Debian Umbriel recipe</h1>
+   <p class="lede" id="lede">Debian 13 with backports, the Umbriel compositor and the Dux shell, built by one script in numbered steps.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+ <ol class="route" id="route" aria-label="Install steps in order"></ol>
+</div></header>
+
+<main>
+<section class="band sec"><div class="wrap">
+ <h2>Who does what</h2>
+ <p class="sub">Each part of the desktop and where it comes from.</p>
+ <div class="scroll"><table class="stack" id="layers"><thead><tr><th>Part</th><th>What</th><th>From</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Every step</h2>
+ <p class="sub">Run all with <code>sudo ./install.sh</code>, or one with <code>sudo ./install.sh 40-dux</code>. Steps are safe to re-run and never touch your home folder.</p>
+ <div class="scroll"><table class="stack" id="steps"><thead><tr><th>Step</th><th>What it does</th><th>Installs</th><th>Turns on</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+ <div>
+  <h2>Your choices</h2>
+  <p class="sub">In <code>config.env</code>. Change, commit, re-run the step.</p>
+  <div class="scroll"><table class="stack" id="config"><thead><tr><th>Setting</th><th>Value</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
+ </div>
+ <div>
+  <h2>Login</h2>
+  <div class="panel mark" id="login"></div>
+  <h2 style="margin-top:28px">Blocked packages</h2>
+  <p class="sub">Apt will never install these, even as a recommended package.</p>
+  <div id="pins"></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+ <div>
+  <h2>Default apps</h2>
+  <p class="sub">System-wide in <code>/etc/xdg/mimeapps.list</code>. Your own <code>~/.config/mimeapps.list</code> wins. Folders open in Dux Files, text in Dux Edit.</p>
+  <div class="scroll"><table class="stack" id="mime"><thead><tr><th>App</th><th>Opens</th></tr></thead><tbody></tbody></table></div>
+ </div>
+ <div>
+  <h2>Portals</h2>
+  <p class="sub">Which program answers when an app asks for a file picker, a screenshot or a password.</p>
+  <div class="scroll"><table class="stack" id="portals"><thead><tr><th>Request</th><th>Answered by</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+ <div>
+  <h2>Security and anti-cheat</h2>
+  <p class="sub">Easy Anti-Cheat v2 kernel options (Epic's Debian setup), added by step 60:</p>
+  <div class="chips" id="eac"></div>
+  <p class="sub">Firewall ufw blocks incoming and allows outgoing. AppArmor on. Secure Boot with Debian's signed kernel.</p>
+ </div>
+ <div>
+  <h2>Memory and gaming</h2>
+  <div class="scroll"><table id="mem"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Updates</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>How</th></tr></thead><tbody>
+  <tr><td>Apt and Flatpak</td><td>Dux System Updater panel, or <code>dms system update</code></td></tr>
+  <tr><td>Firmware</td><td><code>fwupdmgr get-updates</code> then <code>fwupdmgr update</code>, or GNOME Software's Updates tab</td></tr>
+  <tr><td>Kernel, Mesa, AMD firmware</td><td>Come from trixie-backports through the normal apt update</td></tr>
+  <tr><td>Recipe changes</td><td><code>git pull</code> then <code>sudo ./install.sh</code>, then <code>./check.sh</code></td></tr>
+  <tr><td>Undo an apt run</td><td><code>sudo snapper -c root list</code>, then <code>sudo snapper -c root undochange PRE..POST</code></td></tr>
+ </tbody></table></div>
+</div></section>
+</main>
+
+<footer class="band sec"><div class="wrap foot">
+ <span id="gen"></span>
+ <button type="button" id="copy">Copy regenerate command</button>
+</div></footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const chips = list => '<div class="chips">' + list.map(p => '<code>' + esc(p) + '</code>').join('') + '</div>';
+const NAMES = {apt: 'Apt + base', eac: 'Anti-cheat', lact: 'LACT', dux: 'Dux', files: 'System files'};
+const nice = id => NAMES[id] || id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const count = s => s.pk.reduce((n, g) => n + (g.g.startsWith('Only with') ? 0 : g.p.length), 0);
+
+let apt = 0, flat = 0;
+for (const s of D.steps) for (const g of s.pk) { if (g.g.startsWith('Only with')) continue; if (s.n === '80' && !g.apt) flat += g.p.length; else apt += g.p.length; }
+$('figs').innerHTML = [
+  [D.steps.length, 'steps'], [apt, 'apt packages'], [flat, 'Flatpaks'],
+  [D.login === 'tty' ? 'Text login' : 'Dux Greeter', 'login, then Umbriel + Dux', 'w']
+].map(([v, l, w]) => '<div><b' + (w ? ' class="w"' : '') + '>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('');
+
+$('route').innerHTML = D.steps.map(s => {
+  const c = count(s);
+  return '<li><a href="#step-' + esc(s.n) + '"><span class="dot">' + esc(s.n) + '</span><strong>' + esc(nice(s.id)) +
+    '</strong><small>' + (c ? esc(c) + ' package' + (c === 1 ? '' : 's') : s.on.length ? 'services' : 'settings') + '</small></a></li>';
+}).join('');
+
+$('layers').tBodies[0].innerHTML = D.layers.map(l =>
+  '<tr><td><strong>' + esc(l.a) + '</strong></td><td>' + esc(l.b) + '</td><td>' + esc(l.c) + '</td></tr>').join('');
+
+$('steps').tBodies[0].innerHTML = D.steps.map(s => {
+  const c = count(s);
+  const body = s.pk.map(g => (s.pk.length > 1 || g.g !== 'Installed in the step' ? '<p class="g">' + esc(g.g) + '</p>' : '') + chips(g.p)).join('');
+  const inst = !c ? '' : c > 14 ? '<details><summary>' + esc(c) + ' packages</summary>' + body + '</details>' : body;
+  return '<tr id="step-' + esc(s.n) + '"><td><span class="n">' + esc(s.n) + '</span> <strong>' + esc(nice(s.id)) +
+    '</strong></td><td>' + esc(s.what) + '</td><td>' + inst + '</td><td>' + (s.on.length ? chips(s.on) : '') + '</td></tr>';
+}).join('');
+
+$('config').tBodies[0].innerHTML = D.config.map(c =>
+  '<tr><td><code>' + esc(c.k) + '</code></td><td><strong style="white-space:nowrap">' + esc(c.v) + '</strong></td><td>' + esc(c.note) + '</td></tr>').join('');
+
+$('login').innerHTML = D.login === 'tty'
+  ? '<h3>Text login on screen 1</h3><p>Log in on the text screen, and Umbriel starts with Umbriel\'s own start command. Dux starts with it. No graphical greeter, so no black screen at login.</p><p class="g">Rescue: Ctrl+Alt+F3 gives a plain text screen. Switch with <code>LOGIN</code> in config.env.</p>'
+  : '<h3>Dux Greeter</h3><p>Graphical login (greetd, drawn by niri). Didn\'t start on this PC yet; set <code>LOGIN="tty"</code> to go back.</p>';
+
+$('pins').innerHTML = D.pins.map(p => '<div class="panel" style="margin-bottom:10px">' + chips(p.p) + '<p class="g">' + esc(p.why) + '</p></div>').join('');
+
+const apps = {};
+for (const m of D.mime) (apps[m.v] = apps[m.v] || []).push(m.k);
+const pretty = {'org.mozilla.firefox.desktop': 'Firefox', 'org.gnome.Software.desktop': 'GNOME Software'};
+$('mime').tBodies[0].innerHTML = Object.entries(apps).map(([a, ks]) =>
+  '<tr><td><strong>' + esc(pretty[a] || a) + '</strong></td><td>' + chips(ks) + '</td></tr>').join('');
+
+const req = {'default': 'Everything else', 'org.freedesktop.impl.portal.FileChooser': 'Open and save dialogs', 'org.freedesktop.impl.portal.Secret': 'Passwords'};
+const who = {umbriel: 'Umbriel', gtk: 'GTK', dfiles: 'Dux Files', 'gnome-keyring': 'GNOME Keyring'};
+$('portals').tBodies[0].innerHTML = D.portals.map(p =>
+  '<tr><td>' + esc(req[p.k] || p.k) + '</td><td><strong>' + p.v.split(';').filter(Boolean).map(w => esc(who[w] || w)).join('</strong>, then ') + '</td></tr>').join('');
+
+$('eac').innerHTML = D.eac.map(a => '<code>' + esc(a) + '</code>').join('');
+
+const mem = [...D.zram.map(z => ['zram ' + z.k, z.v]), ...D.sysctl.map(s => [s.k, s.v])];
+const swap = D.config.find(c => c.k === 'SWAPFILE_GB');
+if (swap) mem.push(['Disk swapfile', swap.v + ' GiB']);
+$('mem').tBodies[0].innerHTML = mem.map(([k, v]) => '<tr><td><code>' + esc(k) + '</code></td><td><strong style="white-space:nowrap">' + esc(v) + '</strong></td></tr>').join('');
+
+$('gen').textContent = 'Generated from the repo on ' + D.date + ' by tools/overview.py.';
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('python3 tools/overview.py'); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'python3 tools/overview.py'; }
+});
+}
+</script>
+</body>
+</html>

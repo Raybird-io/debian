@@ -5,6 +5,8 @@ source "$(dirname "$0")/lib.sh"
 
 log "Copy files/system/ to /"
 cp -a --no-preserve=ownership "$REPO_DIR/files/system/." /
+# Apply the GNOME Software defaults (usr/share/glib-2.0/schemas/90-debian-umbriel.gschema.override)
+glib-compile-schemas /usr/share/glib-2.0/schemas
 chmod 0755 /usr/local/libexec/umbriel-monitors /usr/local/libexec/umbriel-resize-on-move
 udevadm control --reload-rules || true
 

@@ -9,7 +9,8 @@ dux-calendar
 dux-gop
 dux-icons
 matugen
-# Qt apps use Dux colours (Dux lists it as optional for Qt theming); it is a Debian package
+# Qt apps use Dux colours (Dux lists it as optional for Qt theming; a Debian package)
 qt6ct
+# Clipboard history, and X11/Windows games on Umbriel
 cliphist
 xwayland-satellite

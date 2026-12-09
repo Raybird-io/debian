@@ -6,8 +6,8 @@ source "$(dirname "$0")/lib.sh"
 [ "$(findmnt -no FSTYPE /)" = "btrfs" ] || { warn "/ isn't Btrfs; skipping snapshots."; exit 0; }
 
 log "Snapper"
-check_pkgs snapper btrfs-progs
-apt_install snapper btrfs-progs
+check_pkgs snapper btrfs-progs btrfs-assistant
+apt_install snapper btrfs-progs btrfs-assistant   # btrfs-assistant = visual Snapper tool
 
 if ! snapper list-configs 2>/dev/null | awk '{print $1}' | grep -qx root; then
   snapper -c root create-config /

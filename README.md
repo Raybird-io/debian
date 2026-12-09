@@ -72,17 +72,22 @@ One tool per job, so nothing fights over the same thing.
 | Saved passwords | GNOME Keyring |
 | Network / Bluetooth / sound | NetworkManager / BlueZ / PipeWire |
 | App installs and updates | GNOME Software (apt + Flatpak + firmware), or `apt` in a terminal |
-| Snapshots | Snapper |
+| Snapshots | Snapper + Btrfs Assistant (visual) |
 
 Don't add a second one of these (for example mako or polkit-gnome), or they'll clash.
 
 ---
 
+## Overview page
+
+`docs/overview.html` is a one-page visual summary of everything below, made from the repo files. After changing the recipe, rebuild it with `python3 tools/overview.py` and open it in Firefox.
+
 ## Day to day
 
 | Task | Command |
 | --- | --- |
-| Update everything | `sudo apt update && sudo apt full-upgrade && flatpak update` (or GNOME Software) |
+| Update apt + Flatpak | Dux's System Updater panel, or `dms system update` |
+| Firmware updates | `fwupdmgr get-updates`, then `fwupdmgr update` (or GNOME Software's Updates tab) |
 | Apply repo changes | `git pull && sudo ./install.sh` |
 | Run one step | `sudo ./install.sh 40-dux` |
 | List snapshots | `sudo snapper -c root list` |
@@ -91,12 +96,13 @@ Don't add a second one of these (for example mako or polkit-gnome), or they'll c
 | Undo an apt run | `sudo snapper -c root undochange PRE..POST` (numbers from the list) |
 
 Backported packages (kernel, Mesa, firmware) keep updating from backports on their own.
+GNOME Software doesn't download updates in the background (it would fight Dux's updater over apt); it's still used for installing apps and firmware.
 
 ## What each step does
 
 | Step | Does |
 | --- | --- |
-| `00-apt` | Debian sources: main, contrib, non-free, non-free-firmware (also for backports, updates, security), backports, no-recommends, 32-bit, base packages, GNOME Software (apt + Flatpak + firmware updates), AppImage support, podman + distrobox, zenity |
+| `00-apt` | Debian sources: main, contrib, non-free, non-free-firmware (also for backports, updates, security), backports, recommended packages on (no other login screen allowed), 32-bit, base packages, GNOME Software (apt + Flatpak + firmware updates), AppImage support, podman + distrobox, zenity |
 | `10-backports` | Kernel, AMD firmware, Mesa (64 + 32-bit), gamescope from backports |
 | `20-steam` | Steam + `steam-devices` (controller rules) from Debian, with all its recommended 64/32-bit libraries |
 | `30-umbriel` | Umbriel + screen-sharing portal, from Noctalia's apt repo |
@@ -104,7 +110,7 @@ Backported packages (kernel, Mesa, firmware) keep updating from backports on the
 | `45-login` | How you log in: text login on tty1 (default) or Dux Greeter |
 | `50-files` | Copies `files/system/` to `/` (incl. zram swap = RAM size, and `vm.max_map_count` for games), enables my Umbriel helper services, podman |
 | `60-eac` | Epic's Debian kernel options, then `update-grub` |
-| `70-snapper` | Snapper on `/`, hourly/daily snapshots, snapshot before/after every apt run |
+| `70-snapper` | Snapper + Btrfs Assistant on `/`, hourly/daily snapshots, snapshot before/after every apt run |
 | `75-swap` | 20 GiB swapfile in its own Btrfs subvolume (for Star Citizen), skipped if you already have disk swap |
 | `80-flatpak` | Flathub + apps in `packages/flatpaks.txt` (Faugus, ProtonPlus, Gear Lever, DistroShelf, Firefox, Flatseal) |
 | `90-security` | ufw (block incoming), AppArmor |
@@ -138,7 +144,8 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 
 - **Swap:** zram (same size as RAM) is used first, and disk swap is overflow. It's sized for the Star Citizen LUG helper: RAM + disk swap ≥ 48 GiB, since it doesn't count zram. Change `SWAPFILE_GB` in `config.env`. Hibernation won't work (EAC's lockdown blocks it).
 - **GNOME Software** may download updates in the background. You can turn that off in its settings.
-- **No recommended packages** are installed (`APT::Install-Recommends false`), apart from Steam's. If an app misses an extra, add it to `packages/base.txt`.
+- **Recommended packages are installed** (Debian's default), so apps come fully integrated. `/etc/apt/preferences.d/no-other-login` blocks other login screens (GDM, SDDM, LightDM) and Noctalia.
+- Installed with an older version of this repo (no recommends)? Run `./tools/add-missing-recommends.sh` to see what's missing, then add `--yes` to install it.
 - **Firewall** blocks incoming. Steam Remote Play or LAN games may need a port: `sudo ufw allow ...`.
 - **LACT** is pinned to 0.10.1. For a newer one, update the version and sha256 in `config.env`.
 - **Bluetooth:** if `check.sh` finds no adapter, look up your board's Bluetooth chip and install its firmware package from Debian's non-free-firmware (for example `firmware-realtek` or `firmware-mediatek`). If headphone media buttons don't work, enable BlueZ's `mpris-proxy`: `systemctl --user enable --now mpris-proxy`.
