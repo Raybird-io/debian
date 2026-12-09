@@ -1,6 +1,6 @@
 # debian-umbriel
 
-My Bazzite setup, rebuilt on **Debian 13 (Trixie)**: Umbriel + Noctalia (shell and login screen), a newer kernel and Mesa from backports, Steam, Flatpak, EAC v2 boot options, snapshots, firewall.
+My Bazzite setup, rebuilt on **Debian 13 (Trixie)**: Umbriel + Dux Shell and Dux apps, a newer kernel and Mesa from backports, Steam, Flatpak, EAC v2 boot options, snapshots, firewall.
 
 It's a recipe, not an image: install plain Debian, then run `install.sh`. Running it again is safe.
 
@@ -47,10 +47,11 @@ Steam asks you to accept its licence once. Then reboot.
 
 ## 3. First boot
 
-The Noctalia login screen appears. Pick **Umbriel** and log in. Then:
+Log in on the text screen. Umbriel and Dux start straight away. Then run `./check.sh` in a terminal (`Super+T`). Everything should say OK.
 
-1. Run `./check.sh`. Everything should say OK.
-2. Open Noctalia settings (`Super+,`) and turn on its **polkit agent** (`polkit_agent` under `[shell]`, off by default). It shows the password pop-ups, for example when GNOME Software installs something.
+Other text screens (Ctrl+Alt+F3) stay plain, for fixing things.
+
+**Used Ventoy to install?** Remove Ventoy's Secure Boot (MOK) key afterwards, or Easy Anti-Cheat won't run. Check with `mokutil --list-enrolled`. If Ventoy's is the only key there, run `sudo mokutil --reset`, pick a one-time password, reboot and confirm in the blue MOK screen.
 
 If `~/.config/umbriel/` exists, Umbriel ignores the config in `/etc/xdg/umbriel/`. Move it: `mv ~/.config/umbriel ~/.config/umbriel.old`.
 
@@ -63,15 +64,17 @@ One tool per job, so nothing fights over the same thing.
 | Job | Tool |
 | --- | --- |
 | Windows, workspaces | Umbriel |
-| Bar, launcher, notifications, clipboard, lock screen, password pop-ups (polkit) | Noctalia |
-| Login screen | Noctalia Greeter (on greetd) |
-| Screen sharing, open/save dialogs | Portals: Umbriel, GTK as fallback |
+| Bar, launcher, notifications, clipboard, lock screen, password pop-ups (polkit) | Dux Shell |
+| Login | Text login on tty1 that starts Umbriel + Dux (default), or Dux Greeter (`LOGIN` in `config.env`) |
+| Screen sharing, open/save dialogs | Portals: Umbriel, Dux Files, GTK as fallback |
+| USB drives | udisks2 + udiskie (auto-mount), gvfs |
+| Default apps | Firefox (links, web pages, PDFs, images), Dux Files (folders), Dux Edit (text), GNOME Software (`.deb`). Set in `files/system/etc/xdg/mimeapps.list` |
 | Saved passwords | GNOME Keyring |
 | Network / Bluetooth / sound | NetworkManager / BlueZ / PipeWire |
 | App installs and updates | GNOME Software (apt + Flatpak + firmware), or `apt` in a terminal |
 | Snapshots | Snapper |
 
-Don't add a second one of these (for example mako, or polkit-gnome next to Noctalia's agent), or they'll clash.
+Don't add a second one of these (for example mako or polkit-gnome), or they'll clash.
 
 ---
 
@@ -81,7 +84,7 @@ Don't add a second one of these (for example mako, or polkit-gnome next to Nocta
 | --- | --- |
 | Update everything | `sudo apt update && sudo apt full-upgrade && flatpak update` (or GNOME Software) |
 | Apply repo changes | `git pull && sudo ./install.sh` |
-| Run one step | `sudo ./install.sh 30-desktop` |
+| Run one step | `sudo ./install.sh 40-dux` |
 | List snapshots | `sudo snapper -c root list` |
 | Add an AppImage | Open it with Gear Lever |
 | App only on another distro | Make a container in DistroShelf (distrobox) |
@@ -96,7 +99,9 @@ Backported packages (kernel, Mesa, firmware) keep updating from backports on the
 | `00-apt` | Debian sources: main, contrib, non-free, non-free-firmware (also for backports, updates, security), backports, no-recommends, 32-bit, base packages, GNOME Software (apt + Flatpak + firmware updates), AppImage support, podman + distrobox, zenity |
 | `10-backports` | Kernel, AMD firmware, Mesa (64 + 32-bit), gamescope from backports |
 | `20-steam` | Steam + `steam-devices` (controller rules) from Debian, with all its recommended 64/32-bit libraries |
-| `30-desktop` | Umbriel + screen-sharing portal, Noctalia shell and Noctalia Greeter, all from Noctalia's apt repo |
+| `30-umbriel` | Umbriel + screen-sharing portal, from Noctalia's apt repo |
+| `40-dux` | Quickshell (backports) + Dux Shell and apps (Files, Edit, Search, Calendar, GOP, icons) from Dux Labs' OBS repos |
+| `45-login` | How you log in: text login on tty1 (default) or Dux Greeter |
 | `50-files` | Copies `files/system/` to `/` (incl. zram swap = RAM size, and `vm.max_map_count` for games), enables my Umbriel helper services, podman |
 | `60-eac` | Epic's Debian kernel options, then `update-grub` |
 | `70-snapper` | Snapper on `/`, hourly/daily snapshots, snapshot before/after every apt run |
@@ -122,6 +127,13 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 
 ---
 
+## Look and file pickers
+
+- **Open/save dialogs:** the portal setting sends them to **Dux Files**, with GTK only as a fallback.
+- **Covered:** Flatpak apps (Firefox, Faugus, ProtonPlus, Flatseal...), Chromium/Electron apps, and any app that asks the portal for a file picker.
+- **Not covered:** apps that draw their own picker, for example older GTK3 apps that don't use the portal, and Steam's own dialogs. There's no supported switch to force them; GTK's `GTK_USE_PORTAL`/`GDK_DEBUG=portals` are debug options, so I left them out.
+- **Colours:** turn on GTK and Qt app theming in Dux's settings (Themes). Qt apps follow it through `qt6ct` (`QT_QPA_PLATFORMTHEME=qt6ct`, set by the recipe).
+
 ## Good to know
 
 - **Swap:** zram (same size as RAM) is used first, and disk swap is overflow. It's sized for the Star Citizen LUG helper: RAM + disk swap ≥ 48 GiB, since it doesn't count zram. Change `SWAPFILE_GB` in `config.env`. Hibernation won't work (EAC's lockdown blocks it).
@@ -132,40 +144,43 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 - **Bluetooth:** if `check.sh` finds no adapter, look up your board's Bluetooth chip and install its firmware package from Debian's non-free-firmware (for example `firmware-realtek` or `firmware-mediatek`). If headphone media buttons don't work, enable BlueZ's `mpris-proxy`: `systemctl --user enable --now mpris-proxy`.
 - **AppImages:** if one won't start, try `./App.AppImage --appimage-extract-and-run`.
 - **Rollback:** Snapper undoes apt changes. There's no "boot the previous system" like Bazzite.
+- **Video and email:** no default player or mail app is set. Install one, then right-click a file → Open With → set as default, or add a line to `mimeapps.list`.
 
 ## Not confirmed yet
 
 `check.sh` and the install steps warn if any of these are missing:
 
-- **Noctalia Greeter on my PC:** the earlier Dux Greeter couldn't get GPU access at the login screen. Noctalia's is a different greeter, but it's untested here.
-- **xwayland-satellite:** where it comes from on Debian once the Dux repo is gone (the Umbriel package or Noctalia's repo).
 - **Epic's Debian page** blocked my fetch. The EAC options match what was checked earlier.
 
-## Switching an install made with the old Dux version
+## Switching an install from Noctalia back to Dux
 
-A clean reinstall is simplest. To switch in place instead, run on the Debian PC:
+On the Debian PC, after pulling the new version:
 
 ```bash
 cd ~/debian-umbriel && git pull
-sudo systemctl disable greetd
-sudo apt purge dms dux-greeter niri dux-files dux-search dux-calendar dux-gop matugen quickshell cliphist
-sudo rm -f /etc/apt/sources.list.d/home-duxlabs-dev-*.list /etc/apt/keyrings/home-duxlabs-dev-*.gpg \
-  /etc/apt/preferences.d/dux-no-obs-quickshell /etc/systemd/user/umbriel-session.target.wants/dms.service
-sudo systemctl unmask getty@tty1
-sudo ./install.sh 00-apt 30-desktop 50-files 99-cleanup
-sudo sed -i 's/^vt = 1$/vt = 7/' /etc/greetd/config.toml   # undo my earlier vt test
-grep -A3 default_session /etc/greetd/config.toml           # should show noctalia-greeter-session
+sudo apt purge noctalia noctalia-greeter
+sudo ./install.sh 00-apt 30-umbriel 40-dux 45-login 50-files 99-cleanup
 sudo reboot
 ```
 
-`xwayland-satellite` stays installed (it came from the Dux repo). It just won't get updates until Debian or Noctalia's repo provides it.
+## Trying Dux Greeter (optional)
+
+On my PC it crash-looped: niri couldn't get control of the GPU ("Unable to become drm master"). To test whether it works now, set `LOGIN="dux-greeter"` in `config.env`, then:
+
+```bash
+sudo ./install.sh 45-login
+dms-greeter install --yes && dms greeter sync
+sudo reboot
+```
+
+If it fails, set `LOGIN="tty"`, run `sudo ./install.sh 45-login` and reboot.
 
 ## Sources
 
 - Backports: https://backports.debian.org/Instructions/
 - Umbriel: https://docs.noctalia.dev/umbriel/installation/
-- Noctalia: https://docs.noctalia.dev/noctalia/getting-started/installation/ · with Umbriel: https://docs.noctalia.dev/noctalia/compositor-settings/umbriel/
-- Noctalia Greeter: https://docs.noctalia.dev/greeter/installation/
+- Dux Shell: https://duxlabs.dev/docs/dms/installation · repos: https://duxlabs.dev/docs/repo/#debian
+- Dux Greeter: https://duxlabs.dev/docs/dms-greeter/installation
 - EAC v2 requirements: https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2 · setup: https://www.easy.ac/support/articles#linux-setup
 - Flathub: https://flathub.org/setup/Debian
 - LACT: https://github.com/ilya-zlobintsev/LACT

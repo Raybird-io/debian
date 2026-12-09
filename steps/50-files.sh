@@ -8,6 +8,15 @@ cp -a --no-preserve=ownership "$REPO_DIR/files/system/." /
 chmod 0755 /usr/local/libexec/umbriel-monitors /usr/local/libexec/umbriel-resize-on-move
 udevadm control --reload-rules || true
 
+log "Default apps: Dux Files for folders, Dux Edit for text"
+# Desktop file names come from the installed packages, so nothing is guessed
+desktop_of() { dpkg -L "$1" 2>/dev/null | grep -m1 '/applications/.*\.desktop$' | xargs -r basename; }
+files_app=$(desktop_of dux-files || true)
+edit_app=$(desktop_of dux-edit || true)
+[ -n "$files_app" ] && echo "inode/directory=$files_app" >> /etc/xdg/mimeapps.list
+[ -n "$edit_app" ] && echo "text/plain=$edit_app" >> /etc/xdg/mimeapps.list
+[ -n "$files_app" ] || warn "Dux Files not installed; folder default not set."
+
 systemctl daemon-reload
 
 log "Memory: zram swap and game sysctls"

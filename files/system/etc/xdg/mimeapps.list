@@ -1,0 +1,17 @@
+# System-wide default apps (users can override in ~/.config/mimeapps.list).
+# Folders (Dux Files) and text (Dux Edit) are added by steps/50-files.sh.
+[Default Applications]
+# Links and web pages: Firefox (Flatpak)
+x-scheme-handler/http=org.mozilla.firefox.desktop
+x-scheme-handler/https=org.mozilla.firefox.desktop
+text/html=org.mozilla.firefox.desktop
+application/xhtml+xml=org.mozilla.firefox.desktop
+# PDFs and images: Firefox too, so nothing ends in "No apps available"
+application/pdf=org.mozilla.firefox.desktop
+image/png=org.mozilla.firefox.desktop
+image/jpeg=org.mozilla.firefox.desktop
+image/webp=org.mozilla.firefox.desktop
+image/gif=org.mozilla.firefox.desktop
+image/svg+xml=org.mozilla.firefox.desktop
+# Double-clicking a .deb opens GNOME Software to install it
+application/vnd.debian.binary-package=org.gnome.Software.desktop

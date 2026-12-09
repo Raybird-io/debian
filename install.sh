@@ -3,7 +3,7 @@
 # Safe to run again: each step skips or redoes work without breaking things.
 #
 #   sudo ./install.sh              run every step in order
-#   sudo ./install.sh 30-desktop      run one step (name from steps/, without .sh)
+#   sudo ./install.sh 40-dux          run one step (name from steps/, without .sh)
 set -euo pipefail
 cd "$(dirname "$0")"
 

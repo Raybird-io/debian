@@ -1,5 +1,5 @@
 # /etc/xdg/umbriel/config.toml  (installed by debian-umbriel: files/system/etc/xdg/umbriel/)
-# Umbriel with Noctalia shell. Mirrors my Niri setup.
+# Umbriel with Dux Shell. Mirrors my Niri setup.
 # Docs: https://docs.noctalia.dev/umbriel/
 # Check after editing:  umbriel config validate
 #
@@ -23,9 +23,9 @@ files = [
      ]
 
 # ─── General ───────────────────────────────────────────────
-# Noctalia starts with Umbriel (docs.noctalia.dev/noctalia/compositor-settings/umbriel/)
+# Dux Shell starts itself through systemd. udiskie mounts USB drives and shows them.
 [general]
-autostart = ["noctalia"]
+autostart = ["udiskie"]
 mod_key = "Super"
 show_cheatsheet = false          # like Niri's skip-at-startup
 honor_restored_maximize = false  # like Niri's open-maximized-to-edges false

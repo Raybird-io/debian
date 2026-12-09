@@ -9,7 +9,7 @@ echo "Versions"
 info "Kernel: $(uname -r)"
 info "Mesa:   $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers 2>/dev/null || echo 'not installed')"
 info "Umbriel: $(dpkg-query -W -f='${Version}' umbriel 2>/dev/null || echo 'not installed')"
-info "Noctalia: $(dpkg-query -W -f='${Version}' noctalia 2>/dev/null || echo 'not installed')"
+info "Dux Shell: $(dpkg-query -W -f='${Version}' dms 2>/dev/null || echo 'not installed')"
 
 if command -v vulkaninfo >/dev/null; then
   vulkaninfo --summary 2>/dev/null | grep -q 'RADV' && ok "Vulkan: AMD RADV driver" || bad "Vulkan: RADV not found"
@@ -42,11 +42,17 @@ echo "Snapshots"
 command -v snapper >/dev/null && snapper list-configs 2>/dev/null | grep -qw root && ok "Snapper config 'root'" || info "No snapper config (fine if / isn't Btrfs)"
 
 echo "Desktop (one tool per job)"
-for p in umbriel gtk gnome-keyring; do
+for m in x-scheme-handler/https application/pdf inode/directory; do
+  d=$(xdg-mime query default "$m" 2>/dev/null)
+  [ -n "$d" ] && ok "Opens $m with $d" || bad "No default app for $m"
+done
+for p in umbriel gtk gnome-keyring dfiles; do
   compgen -G "/usr/share/xdg-desktop-portal/portals/$p*.portal" >/dev/null && ok "Portal: $p" || bad "Portal missing: $p"
 done
-grep -q 'autostart = \["noctalia"\]' /etc/xdg/umbriel/config.toml && ok "Noctalia starts with Umbriel" || bad "Noctalia not in Umbriel's autostart"
-grep -q noctalia-greeter-session /etc/greetd/config.toml 2>/dev/null && ok "Login screen: Noctalia Greeter" || bad "greetd not set to Noctalia Greeter"
+[ -e /etc/systemd/user/umbriel-session.target.wants/dms.service ] && ok "Dux Shell starts with Umbriel" || bad "Dux Shell not hooked to umbriel-session.target"
+if [ -e /etc/profile.d/zz-umbriel-on-tty1.sh ]; then ok "Login: text login on tty1 starts Umbriel"
+elif systemctl is-enabled -q greetd 2>/dev/null; then ok "Login: greetd enabled ($(grep -m1 '^command' /etc/greetd/config.toml 2>/dev/null))"
+else bad "No login method set up (sudo ./install.sh 45-login)"; fi
 command -v xwayland-satellite >/dev/null && ok "xwayland-satellite installed (Windows/X11 games)" || bad "xwayland-satellite missing"
 nmcli -t -f DEVICE,STATE device 2>/dev/null | grep -q ':connected' && ok "NetworkManager manages the network" || bad "NetworkManager isn't managing a connection"
 systemctl is-active -q bluetooth && ok "Bluetooth running" || bad "Bluetooth not running"

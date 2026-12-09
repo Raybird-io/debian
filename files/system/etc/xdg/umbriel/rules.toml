@@ -27,11 +27,17 @@ default_floating = true
 match.app_id = "^zoom"
 default_floating = true
 
-# Noctalia settings: float (from Noctalia's Umbriel docs)
+# Dux Files: float
 [[window_rule]]
-match.app_id = "^dev\\.noctalia\\.Noctalia$"
+match.app_id = "^dev\\.duxlabs\\.files$"
 default_floating = true
-default_floating_size_px = { width = 1020, height = 900 }
+default_floating_size_px = { width = 1100, height = 750 }
+
+# Dux Calendar: float
+[[window_rule]]
+match.app_id = "^dev\\.duxlabs\\.calendar$"
+default_floating = true
+default_floating_size_px = { width = 1100, height = 750 }
 
 # Terminal: float
 [[window_rule]]
@@ -68,9 +74,16 @@ background_render = true
 match.content_type = "game"
 background_render = true
 
-# ─── Noctalia: blur behind bar, panels, notifications (from Noctalia's Umbriel docs) ───
 [[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+match.namespace = ["^dms:", "^quickshell$"]
 blur = true
-blur_ignore_alpha = 0.6
+blur_popups = true
+blur_ignore_alpha = 0.5
+blur_optimized = false
+
+# ─── Dux apps (Files, Calendar…): live blur behind them ────
+[[window_rule]]
+match.app_id = "^dev\\.duxlabs\\."
+blur = true
+blur_popups = true
 blur_optimized = false

@@ -1,6 +1,6 @@
 # ─── Keybinds ──────────────────────────────────────────────
-# Noctalia shortcuts are "noctalia msg ..." commands
-# (docs.noctalia.dev/noctalia/ipc/). List them all: noctalia msg --help
+# Dux can't generate binds for Umbriel, so its shortcuts are
+# here as "dms ipc call ..." commands (same keys as on Niri).
 [keybinds]
 
 # Apps
@@ -8,22 +8,23 @@
 "Mod+B" = "spawn xdg-open https://"
 "Mod+E" = "spawn xdg-open ."
 
-# Noctalia
-"Mod+Space"    = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
-"Mod+V"        = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
-"Mod+N"        = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Comma"    = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Mod+X"        = { action = "spawn noctalia msg panel-toggle session", repeat = false }
-"Mod+Alt+L"    = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod+S"        = { action = "spawn noctalia msg screenshot-region", repeat = false }
+# Dux Shell
+"Mod+Space"    = { action = "spawn dms ipc call spotlight toggle", repeat = false }
+"Mod+V"        = { action = "spawn dms ipc call clipboard toggle", repeat = false }
+"Mod+N"        = { action = "spawn dms ipc call notifications toggle", repeat = false }
+"Mod+M"        = { action = "spawn dms ipc call processlist toggle", repeat = false }
+"Mod+Comma"    = { action = "spawn dms ipc call settings toggle", repeat = false }
+"Mod+X"        = { action = "spawn dms ipc call powermenu toggle", repeat = false }
+"Mod+Alt+L"    = { action = "spawn dms ipc call lock lock", repeat = false }
+"Mod+S"        = { action = "spawn dms screenshot", repeat = false }
 
-# Volume and media (work on the lock screen too)
-"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+# Volume, media and brightness (work on the lock screen too)
+"XF86AudioRaiseVolume"  = { action = "spawn dms ipc call audio increment 3", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn dms ipc call audio decrement 3", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn dms ipc call audio mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn dms ipc call mpris next", allow_when_locked = true }
+"XF86AudioPrev"         = { action = "spawn dms ipc call mpris previous", allow_when_locked = true }
 
 # Windows
 "Mod+Q"       = "window-close"

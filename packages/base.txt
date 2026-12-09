@@ -45,8 +45,11 @@ libpam-gnome-keyring
 ptyxis
 wl-clipboard
 
-# Login screen (Noctalia Greeter runs on greetd)
-greetd
+# USB drives: mounting (udisks2), file-manager access (gvfs), auto-mount + tray (udiskie,
+# started from Umbriel's autostart)
+udisks2
+gvfs
+udiskie
 
 # App store: apt apps (via PackageKit) and Flatpaks in one place.
 # Pulls in no GNOME desktop/session or keyring, only GTK4/libadwaita libs and PackageKit.
