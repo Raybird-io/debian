@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copy my config files into the system and switch on the services they need.
+set -euo pipefail
+source "$(dirname "$0")/lib.sh"
+
+log "Copy files/system/ to /"
+cp -a --no-preserve=ownership "$REPO_DIR/files/system/." /
+chmod 0755 /usr/local/libexec/umbriel-monitors /usr/local/libexec/umbriel-resize-on-move
+udevadm control --reload-rules || true
+
+systemctl daemon-reload
+
+log "Memory: zram swap and game sysctls"
+sysctl --system >/dev/null
+systemctl restart systemd-zram-setup@zram0.service || warn "zram starts after the next reboot."
+
+log "User services for Umbriel sessions"
+systemctl --global enable umbriel-monitors.service umbriel-resize-on-move.service
+# Passwords (replaces oo7 from my Bazzite image). Socket = starts only when an app asks.
+if [ -e /usr/lib/systemd/user/gnome-keyring-daemon.socket ]; then
+  systemctl --global enable gnome-keyring-daemon.socket
+else
+  warn "gnome-keyring-daemon.socket not found; the keyring may not start."
+fi
+
+log "System services"
+systemctl enable podman.socket
+systemctl enable NetworkManager.service bluetooth.service

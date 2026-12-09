@@ -1,0 +1,4 @@
+// Only install what a package strictly needs (keeps the system lean).
+// Side effect: some apps may miss optional extras. Add those by name in packages/*.txt.
+APT::Install-Recommends "false";
+APT::Install-Suggests "false";

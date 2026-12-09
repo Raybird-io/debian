@@ -1,0 +1,11 @@
+[Unit]
+Description=Resize windows moved between monitors (Umbriel)
+PartOf=umbriel-session.target
+After=umbriel-session.target
+
+[Service]
+ExecStart=/bin/bash /usr/local/libexec/umbriel-resize-on-move
+Restart=on-failure
+
+[Install]
+WantedBy=umbriel-session.target

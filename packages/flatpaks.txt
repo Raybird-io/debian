@@ -1,0 +1,13 @@
+# Flathub app IDs, one per line. Installed system-wide.
+
+# Games launcher for non-Steam games
+io.github.Faugus.faugus-launcher
+# ProtonPlus: installs Proton-GE, Wine, DXVK etc. for Steam and Faugus
+com.vysp3r.ProtonPlus
+# Gear Lever: adds AppImages to the app menu and updates them
+it.mijorus.gearlever
+# DistroShelf: manage distrobox containers in a window (uses distrobox from Debian)
+com.ranfdev.DistroShelf
+
+org.mozilla.firefox
+com.github.tchx84.Flatseal

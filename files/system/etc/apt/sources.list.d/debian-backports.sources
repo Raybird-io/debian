@@ -1,0 +1,9 @@
+# trixie-backports: newer kernel, firmware and Mesa (from backports.debian.org/Instructions).
+# Off by default: apt only uses it for packages you ask for with -t trixie-backports.
+# Once installed, those packages keep updating from backports automatically.
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie-backports
+Components: main contrib non-free non-free-firmware
+Enabled: yes
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

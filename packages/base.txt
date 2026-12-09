@@ -1,0 +1,79 @@
+# From Debian 13 main/contrib/non-free (normal updates).
+# One package per line. Lines starting with # are ignored.
+
+# Tools the scripts need
+ca-certificates
+curl
+gpg
+git
+jq
+mokutil
+
+# CPU microcode (non-free-firmware)
+amd64-microcode
+
+# Compressed swap in RAM (config: files/system/etc/systemd/zram-generator.conf)
+systemd-zram-generator
+
+# Session basics a minimal install doesn't have
+dbus-user-session
+polkitd
+network-manager
+bluez
+upower
+power-profiles-daemon
+xdg-utils
+xdg-user-dirs
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+# Bluetooth audio (headphones). PipeWire only recommends it, and this repo skips recommends.
+libspa-0.2-bluetooth
+
+# Portals and passwords (oo7 isn't packaged in Debian, GNOME Keyring replaces it)
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+gnome-keyring
+libpam-gnome-keyring
+
+# Apps used by my keybinds and rules
+ptyxis
+cliphist
+wl-clipboard
+
+# Dux Shell: keeps your profile picture (Dux docs list it as optional)
+accountsservice
+
+# Login screen (Dux Greeter runs on greetd)
+greetd
+
+# App store: apt apps (via PackageKit) and Flatpaks in one place.
+# Pulls in no GNOME desktop/session or keyring, only GTK4/libadwaita libs and PackageKit.
+gnome-software
+gnome-software-plugin-deb
+gnome-software-plugin-flatpak
+gnome-software-plugin-fwupd
+
+# AppImage support (fallback when there's no .deb or Flatpak).
+# AppImages need FUSE 2; it works alongside FUSE 3 (docs.appimage.org).
+fuse3
+libfuse2t64
+
+# Fonts
+fonts-noto-core
+fonts-noto-color-emoji
+
+# Containers (backup for apps with no .deb, Flatpak or AppImage)
+podman
+distrobox
+
+# Gaming (stable versions are fine)
+gamemode
+mangohud
+# Simple pop-up menus for game helper scripts (e.g. Star Citizen LUG helper)
+zenity
+# vulkaninfo, to check the GPU driver (check.sh uses it)
+vulkan-tools

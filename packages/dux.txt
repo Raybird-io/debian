@@ -1,0 +1,11 @@
+# From the Dux Labs OBS repos (home:duxlabs-dev:dms and home:duxlabs-dev:dux-repo, Debian_13).
+# quickshell comes from Debian trixie-backports (Dux docs say so), handled in steps/40-dux.sh.
+dms
+dux-greeter
+niri
+dux-files
+dux-search
+dux-calendar
+dux-gop
+matugen
+xwayland-satellite

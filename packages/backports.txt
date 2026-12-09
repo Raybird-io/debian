@@ -1,0 +1,25 @@
+# From trixie-backports (installed with -t trixie-backports).
+# Only what needs to be newer for the RX 9070 XT (RDNA4), as backports.debian.org advises.
+
+# Kernel (signed with Debian's Secure Boot key) + headers
+linux-image-amd64
+linux-headers-amd64
+
+# AMD GPU firmware
+firmware-amd-graphics
+
+# Mesa: OpenGL, Vulkan (RADV), video decode. 64-bit and 32-bit (Steam/Proton).
+# Both architectures must be the same Mesa version, so both come from backports.
+libgl1-mesa-dri
+libglx-mesa0
+libegl-mesa0
+libgbm1
+mesa-libgallium
+mesa-vulkan-drivers
+mesa-va-drivers
+libgl1-mesa-dri:i386
+libglx-mesa0:i386
+mesa-vulkan-drivers:i386
+
+# Gamescope is only in backports for Trixie
+gamescope
