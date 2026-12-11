@@ -8,67 +8,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a reference sheet to keep track of a system
-   IDEA a planning office build sheet: the install as a numbered route, then ruled schedules
-   PICTURE the route of install steps, stations in order, each with what it installs
-   COLOUR stone ground, black ink, brick for the route and what matters, white panels
+/* VOICE calm reference sheet, easy to scan
+   IDEA a tidy build sheet: the install as a numbered route, then soft rounded cards
+   PICTURE the route of install steps, each station with what it installs
+   COLOUR warm light ground, white rounded cards, ink text, brick for the route and what matters
    TYPE Schibsted Grotesk 700 for titles, Schibsted Grotesk for text
-   LAYOUT title and figures across the top, route full width beneath, tables below; phone: route turns vertical */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5d5750,#a8a198);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cdc8c0,#3a3530);--brick:light-dark(#c8371e,#e5583d);--chip:light-dark(#f2efea,#2b2724)}
+   LAYOUT title and figures on top, route beneath, cards below; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#f1efeb,#151312);--ink:light-dark(#1b1916,#ece8e2);--soft:light-dark(#6b655e,#a39c93);--panel:light-dark(#fff,#1f1c1a);--rule:light-dark(#ece8e2,#2d2926);--brick:light-dark(#c8371e,#e5583d);--tint:light-dark(#fbe9e4,#3a211b);--chip:light-dark(#f4f2ee,#292522);--r:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
-.lede{font-size:17px;max-width:62ch;margin:0;color:var(--soft)}
-.sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.figs div{background:var(--panel);padding:12px 14px}
-.figs b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:700;white-space:nowrap}
-.figs b.w{font-size:20px;padding-block:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
+.lede{font-size:17px;max-width:58ch;margin:0;color:var(--soft)}
+.sub{color:var(--soft);margin:0 0 16px;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs div{background:var(--panel);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.figs b{display:block;font-size:clamp(26px,3vw,32px);line-height:1.1;font-weight:700;white-space:nowrap}
+.figs b.w{font-size:20px;padding-block:6px;color:var(--brick)}
 .figs span{font-size:13px;color:var(--soft)}
-.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));row-gap:22px}
-.route li{position:relative;padding:0 8px 0 0}
-.route li::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:var(--brick)}
-.route li:last-child::before{right:auto;width:46px}
-.route a{position:relative;display:block;color:inherit;text-decoration:none;border-radius:6px;padding-bottom:4px}
+.route{list-style:none;margin:28px 0 0;padding:22px 22px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));row-gap:20px;background:var(--panel);border-radius:28px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.route li{position:relative;padding:0 8px 18px 0}
+.route li::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;border-radius:3px;background:var(--tint)}
+.route li:last-child::before{right:auto;width:42px}
+.route a{position:relative;display:block;color:inherit;text-decoration:none;border-radius:14px}
 .route a:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
-.dot{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--panel);border:4px solid var(--brick);font-weight:700;font-size:15px;transition:transform .15s}
-.route a:hover .dot{transform:scale(1.08)}
+.dot{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--brick);color:#fff;font-weight:700;font-size:14px;transition:transform .15s}
+.route a:hover .dot{transform:translateY(-2px)}
 .route strong{display:block;margin-top:8px;font-size:15px;line-height:1.2}
 .route small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
-table{width:100%;border-collapse:collapse;background:var(--panel)}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
-thead th{font-size:13px;font-weight:500;color:var(--soft);border-bottom:2px solid var(--ink)}
+.card{background:var(--panel);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:0}
+thead th{font-size:13px;font-weight:500;color:var(--soft);background:var(--chip);border-bottom:0}
 .n{font-weight:700;color:var(--brick);white-space:nowrap}
 .scroll{overflow-x:auto}
-code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
-.chips code{background:var(--chip);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;font-size:13px}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chips code{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px}
 .g{font-size:13px;color:var(--soft);margin:0}
 details summary{cursor:pointer;color:var(--brick);font-size:14px;font-weight:500;min-height:28px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.panel{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.panel{background:var(--panel);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
 .panel h3{margin:0 0 6px;font-size:18px}
 .panel p{margin:0 0 10px}
-.mark{border-left:4px solid var(--brick);padding-left:14px}
+.mark{background:var(--tint)}
 .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:14px}
-button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 20px;border:0;background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0/.08)}
 button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
-.sec+.sec{border-top:1px solid var(--rule)}
 @media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
- .route{grid-template-columns:minmax(0,1fr);row-gap:0;border-left:4px solid var(--brick);margin-left:21px}
- .route li{padding:0 0 14px}.route li::before{display:none}
- .route a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 12px;margin-left:-25px}
- .route .dot{grid-row:span 2}.route strong{margin-top:6px}.route small{grid-column:2}
- table{font-size:14px}th,td{padding:8px 6px}
- .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
- .stack td{display:block;border:0;padding:2px 6px}
+ .route{grid-template-columns:minmax(0,1fr);row-gap:0;padding:18px}
+ .route li{padding:0 0 14px}.route li::before{left:20px;right:auto;top:42px;bottom:0;width:3px;height:auto}
+ .route li:last-child::before{display:none}
+ .route a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 12px}
+ .route .dot{grid-row:span 2}.route strong{margin-top:4px}.route small{grid-column:2}
+ th,td{padding:10px 12px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}
+ .stack tr:last-child{border-bottom:0}
+ .stack td{display:block;border:0;padding:3px 14px}
  .stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}
  .stack td:empty{display:none}
 }
@@ -91,20 +94,20 @@ button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
 <section class="band sec"><div class="wrap">
  <h2>Who does what</h2>
  <p class="sub">Each part of the desktop and where it comes from.</p>
- <div class="scroll"><table class="stack" id="layers"><thead><tr><th>Part</th><th>What</th><th>From</th></tr></thead><tbody></tbody></table></div>
+ <div class="card scroll"><table class="stack" id="layers"><thead><tr><th>Part</th><th>What</th><th>From</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
  <h2>Every step</h2>
- <p class="sub">Run all with <code>sudo ./install.sh</code>, or one with <code>sudo ./install.sh 40-dux</code>. Steps are safe to re-run and never touch your home folder.</p>
- <div class="scroll"><table class="stack" id="steps"><thead><tr><th>Step</th><th>What it does</th><th>Installs</th><th>Turns on</th></tr></thead><tbody></tbody></table></div>
+ <p class="sub">Run all with <code>sudo ./install.sh</code>, or one with <code>sudo ./install.sh 20-desktop</code>. Steps are safe to re-run and never touch your home folder.</p>
+ <div class="card scroll"><table class="stack" id="steps"><thead><tr><th>Step</th><th>What it does</th><th>Installs</th><th>Turns on</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band sec"><div class="wrap two">
  <div>
   <h2>Your choices</h2>
   <p class="sub">In <code>config.env</code>. Change, commit, re-run the step.</p>
-  <div class="scroll"><table class="stack" id="config"><thead><tr><th>Setting</th><th>Value</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
+  <div class="card scroll"><table class="stack" id="config"><thead><tr><th>Setting</th><th>Value</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
  </div>
  <div>
   <h2>Login</h2>
@@ -119,12 +122,12 @@ button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
  <div>
   <h2>Default apps</h2>
   <p class="sub">System-wide in <code>/etc/xdg/mimeapps.list</code>. Your own <code>~/.config/mimeapps.list</code> wins. Folders open in Dux Files, text in Dux Edit.</p>
-  <div class="scroll"><table class="stack" id="mime"><thead><tr><th>App</th><th>Opens</th></tr></thead><tbody></tbody></table></div>
+  <div class="card scroll"><table class="stack" id="mime"><thead><tr><th>App</th><th>Opens</th></tr></thead><tbody></tbody></table></div>
  </div>
  <div>
   <h2>Portals</h2>
   <p class="sub">Which program answers when an app asks for a file picker, a screenshot or a password.</p>
-  <div class="scroll"><table class="stack" id="portals"><thead><tr><th>Request</th><th>Answered by</th></tr></thead><tbody></tbody></table></div>
+  <div class="card scroll"><table class="stack" id="portals"><thead><tr><th>Request</th><th>Answered by</th></tr></thead><tbody></tbody></table></div>
  </div>
 </div></section>
 
@@ -133,18 +136,19 @@ button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
   <h2>Security and anti-cheat</h2>
   <p class="sub">Easy Anti-Cheat v2 kernel options (Epic's Debian setup), added by step 60:</p>
   <div class="chips" id="eac"></div>
-  <p class="sub">Firewall ufw blocks incoming and allows outgoing. AppArmor on. Secure Boot with Debian's signed kernel.</p>
+  <p class="sub">Firewall ufw blocks incoming and allows outgoing (Steam Remote Play ports open to your home network only when <code>STEAM_REMOTE_PLAY="yes"</code>). AppArmor on. Secure Boot with Debian's signed kernel. Debian security fixes install automatically every day.</p>
  </div>
  <div>
   <h2>Memory and gaming</h2>
-  <div class="scroll"><table id="mem"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+  <div class="card scroll"><table id="mem"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody></tbody></table></div>
  </div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
  <h2>Updates</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>How</th></tr></thead><tbody>
+ <div class="card scroll"><table class="stack"><thead><tr><th>What</th><th>How</th></tr></thead><tbody>
   <tr><td>Apt and Flatpak</td><td>Dux System Updater panel, or <code>dms system update</code></td></tr>
+  <tr><td>Security fixes</td><td>Automatic every day (unattended-upgrades, Debian security only). Log in <code>/var/log/unattended-upgrades/</code></td></tr>
   <tr><td>Firmware</td><td><code>fwupdmgr get-updates</code> then <code>fwupdmgr update</code>, or GNOME Software's Updates tab</td></tr>
   <tr><td>Kernel, Mesa, AMD firmware</td><td>Come from trixie-backports through the normal apt update</td></tr>
   <tr><td>Recipe changes</td><td><code>git pull</code> then <code>sudo ./install.sh</code>, then <code>./check.sh</code></td></tr>
@@ -160,16 +164,16 @@ button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
 
 <script>
 {
-const D = {"steps": [{"n": "00", "id": "apt", "what": "Apt sources (main + contrib/non-free + backports), 32-bit, base packages.", "pk": [{"g": "Tools the scripts need", "p": ["ca-certificates", "curl", "gpg", "git", "jq", "mokutil"]}, {"g": "CPU microcode (non-free-firmware)", "p": ["amd64-microcode"]}, {"g": "Compressed swap in RAM", "p": ["systemd-zram-generator"]}, {"g": "Session basics a minimal install doesn't have", "p": ["dbus-user-session", "polkitd", "network-manager", "bluez", "upower", "power-profiles-daemon", "xdg-utils", "xdg-user-dirs"]}, {"g": "Audio", "p": ["pipewire", "pipewire-pulse", "pipewire-alsa", "wireplumber"]}, {"g": "Bluetooth audio", "p": ["libspa-0.2-bluetooth"]}, {"g": "Real-time priority for audio", "p": ["rtkit"]}, {"g": "Portals and passwords", "p": ["xdg-desktop-portal", "xdg-desktop-portal-gtk", "gnome-keyring", "libpam-gnome-keyring"]}, {"g": "Apps used by my keybinds and rules", "p": ["ptyxis", "wl-clipboard"]}, {"g": "USB drives", "p": ["udisks2", "gvfs", "udiskie"]}, {"g": "App store", "p": ["gnome-software", "gnome-software-plugin-deb", "gnome-software-plugin-flatpak", "gnome-software-plugin-fwupd"]}, {"g": "AppImage support", "p": ["fuse3", "libfuse2t64"]}, {"g": "Qt apps on Wayland", "p": ["qt6-wayland", "libxcb-cursor0"]}, {"g": "Icons for GTK apps", "p": ["adwaita-icon-theme"]}, {"g": "Extra image formats for Qt and Dux apps", "p": ["kimageformat6-plugins"]}, {"g": "Lets the desktop manage printers without root", "p": ["cups-pk-helper"]}, {"g": "Fonts", "p": ["fonts-noto-core", "fonts-noto-color-emoji"]}, {"g": "Containers", "p": ["podman", "distrobox"]}, {"g": "Gaming (stable versions are fine)", "p": ["gamemode", "mangohud"]}, {"g": "Simple pop-up menus for game helper scripts", "p": ["zenity"]}, {"g": "vulkaninfo, to check the GPU driver", "p": ["vulkan-tools"]}], "on": []}, {"n": "10", "id": "backports", "what": "Newer kernel, AMD firmware and Mesa from trixie-backports (RX 9070 XT / RDNA4).", "pk": [{"g": "Kernel + headers", "p": ["linux-image-amd64", "linux-headers-amd64"]}, {"g": "AMD GPU firmware", "p": ["firmware-amd-graphics"]}, {"g": "Mesa", "p": ["libgl1-mesa-dri", "libglx-mesa0", "libegl-mesa0", "libgbm1", "mesa-libgallium", "mesa-vulkan-drivers", "mesa-va-drivers", "libgl1-mesa-dri:i386", "libglx-mesa0:i386", "mesa-vulkan-drivers:i386"]}, {"g": "Gamescope is only in backports for Trixie", "p": ["gamescope"]}], "on": []}, {"n": "20", "id": "steam", "what": "Steam from Debian (contrib). Asks you to accept Valve's licence once.", "pk": [{"g": "Installed in the step", "p": ["steam-installer", "steam-devices"], "apt": true}], "on": []}, {"n": "30", "id": "umbriel", "what": "Umbriel compositor (standalone, by noctalia.dev) + its screen-sharing portal, from the NickH apt repo.", "pk": [{"g": "From trixie-backports", "p": ["umbriel", "xdg-desktop-portal-umbriel"], "apt": true}], "on": []}, {"n": "40", "id": "dux", "what": "Dux Modular Shell (DMS) + Dux apps from Dux Labs' OBS repos.", "pk": [{"g": "From the Dux Labs OBS repos", "p": ["dms", "dux-files", "dux-edit", "dux-search", "dux-calendar", "dux-gop", "dux-icons", "matugen"]}, {"g": "Qt apps use Dux colours", "p": ["qt6ct"]}, {"g": "Clipboard history, and X11/Windows games on Umbriel", "p": ["cliphist", "xwayland-satellite"]}, {"g": "From trixie-backports", "p": ["quickshell"], "apt": true}], "on": ["dms.service"]}, {"n": "45", "id": "login", "what": "How you log in. Set LOGIN in config.env:", "pk": [{"g": "Only with LOGIN=dux-greeter", "p": ["greetd", "dux-greeter", "niri"], "apt": true}], "on": []}, {"n": "50", "id": "files", "what": "Copy my config files into the system and switch on the services they need.", "pk": [], "on": ["umbriel-monitors.service", "umbriel-resize-on-move.service", "gnome-keyring-daemon.socket", "podman.socket", "NetworkManager.service", "bluetooth.service"]}, {"n": "60", "id": "eac", "what": "Easy Anti-Cheat Linux v2: Epic's Debian kernel options, then a quick check.", "pk": [], "on": []}, {"n": "70", "id": "snapper", "what": "Snapper snapshots of / on Btrfs, plus a snapshot before and after every apt run.", "pk": [{"g": "Installed in the step", "p": ["snapper", "btrfs-progs", "btrfs-assistant"], "apt": true}], "on": ["snapper-timeline.timer", "snapper-cleanup.timer"]}, {"n": "75", "id": "swap", "what": "Disk swapfile on Btrfs, in its own subvolume so it doesn't block Snapper snapshots of /.", "pk": [], "on": []}, {"n": "80", "id": "flatpak", "what": "Flatpak + Flathub (commands from flathub.org/setup/Debian), then my apps.", "pk": [{"g": "Games launcher for non-Steam games", "p": ["io.github.Faugus.faugus-launcher"]}, {"g": "ProtonPlus", "p": ["com.vysp3r.ProtonPlus"]}, {"g": "Gear Lever", "p": ["it.mijorus.gearlever"]}, {"g": "DistroShelf", "p": ["com.ranfdev.DistroShelf"]}, {"g": "Web browser and Flatpak permissions editor", "p": ["org.mozilla.firefox", "com.github.tchx84.Flatseal"]}, {"g": "Installed in the step", "p": ["flatpak"], "apt": true}], "on": []}, {"n": "90", "id": "security", "what": "Firewall (ufw: block incoming, allow outgoing) and AppArmor (on by default in Debian).", "pk": [{"g": "Installed in the step", "p": ["ufw", "apparmor", "apparmor-utils"], "apt": true}], "on": ["apparmor.service", "ufw"]}, {"n": "95", "id": "lact", "what": "LACT (AMD GPU overclock/undervolt/fans) from its official GitHub release, checked by sha256.", "pk": [], "on": ["lactd.service"]}, {"n": "99", "id": "cleanup", "what": "Remove packages nothing needs any more and clear apt's download cache.", "pk": [], "on": []}], "layers": [{"a": "Base", "b": "Debian 13 trixie", "c": "Debian main, contrib, non-free, non-free-firmware"}, {"a": "Kernel, firmware, Mesa", "b": "Newer for the RX 9070 XT", "c": "trixie-backports (signed kernel)"}, {"a": "Compositor", "b": "Umbriel", "c": "pkg.noctalia.dev (NickH repo)"}, {"a": "Shell and apps", "b": "Dux Modular Shell, Dux Files, Edit, Search, Calendar", "c": "Dux Labs OBS repo; quickshell from backports"}, {"a": "Windows/X11 games", "b": "xwayland-satellite", "c": "Dux Labs OBS repo"}, {"a": "File pickers", "b": "Dux Files (GTK fallback)", "c": "xdg-desktop-portal"}, {"a": "Apt + Flatpak updates", "b": "Dux System Updater (dms system update)", "c": "Dux shell"}, {"a": "Apps + firmware", "b": "GNOME Software (no background downloads)", "c": "Debian + Flathub + fwupd"}, {"a": "Snapshots", "b": "Snapper + Btrfs Assistant", "c": "Debian; snapshot before and after every apt run"}, {"a": "Security", "b": "Secure Boot, ufw, AppArmor, lockdown", "c": "Debian"}], "config": [{"k": "LACT_VERSION", "v": "0.10.1", "note": "LACT (AMD GPU tuning) isn't in Debian. It comes as a .deb from the official GitHub releases. Pin the version and its sha256 (both shown on the release page)."}, {"k": "SNAPPER_KEEP_HOURLY", "v": "5", "note": "Snapper: how many timeline snapshots to keep"}, {"k": "SNAPPER_KEEP_DAILY", "v": "7", "note": ""}, {"k": "SNAPPER_KEEP_WEEKLY", "v": "0", "note": ""}, {"k": "SNAPPER_KEEP_MONTHLY", "v": "0", "note": ""}, {"k": "SWAPFILE_GB", "v": "20", "note": "Disk swap (on top of zram). The Star Citizen LUG helper wants RAM + disk swap >= 48 GiB and doesn't count zram, so 32 GB RAM needs ~17 GiB. 0 = no swapfile. Skipped if the installer already made at least this much disk swap."}, {"k": "LOGIN", "v": "tty", "note": "How you log in: \"tty\" (text login on tty1, then Umbriel + Dux start) or \"dux-greeter\"."}], "mime": [{"k": "x-scheme-handler/http", "v": "org.mozilla.firefox.desktop"}, {"k": "x-scheme-handler/https", "v": "org.mozilla.firefox.desktop"}, {"k": "text/html", "v": "org.mozilla.firefox.desktop"}, {"k": "application/xhtml+xml", "v": "org.mozilla.firefox.desktop"}, {"k": "application/pdf", "v": "org.mozilla.firefox.desktop"}, {"k": "image/png", "v": "org.mozilla.firefox.desktop"}, {"k": "image/jpeg", "v": "org.mozilla.firefox.desktop"}, {"k": "image/webp", "v": "org.mozilla.firefox.desktop"}, {"k": "image/gif", "v": "org.mozilla.firefox.desktop"}, {"k": "image/svg+xml", "v": "org.mozilla.firefox.desktop"}, {"k": "application/vnd.debian.binary-package", "v": "org.gnome.Software.desktop"}], "portals": [{"k": "default", "v": "umbriel;gtk"}, {"k": "org.freedesktop.impl.portal.FileChooser", "v": "dfiles;gtk"}, {"k": "org.freedesktop.impl.portal.Secret", "v": "gnome-keyring"}], "pins": [{"p": ["quickshell", "quickshell-git"], "why": "Dux Labs says their OBS quickshell for Debian is deprecated and to use Debian's (trixie-backports) instead. This stops apt from swapping to the OBS one."}, {"p": ["gdm3", "sddm", "lightdm", "lxdm", "slim", "noctalia*", "luciole*"], "why": "Recommended packages are installed. This makes sure none of them can bring in another login screen or shell: Umbriel + Dux stay the only desktop."}], "eac": ["lockdown=integrity", "iommu.passthrough=0", "intel_iommu=on", "sysctl.kernel.kexec_load_disabled=1"], "sysctl": [{"k": "vm.max_map_count", "v": "1048576"}], "zram": [{"k": "zram-size", "v": "ram"}, {"k": "compression-algorithm", "v": "zstd"}], "login": "tty", "date": "9 Dec 2026"};
+const D = {"steps": [{"n": "10", "id": "system", "what": "Debian sources, 32-bit, base packages, newer kernel + Mesa from backports, NetworkManager.", "pk": [{"g": "Tools the scripts need", "p": ["ca-certificates", "curl", "gpg", "git", "jq", "mokutil"], "flat": false}, {"g": "CPU microcode (non-free-firmware)", "p": ["amd64-microcode"], "flat": false}, {"g": "Compressed swap in RAM", "p": ["systemd-zram-generator"], "flat": false}, {"g": "Session basics a minimal install doesn't have", "p": ["dbus-user-session", "polkitd", "network-manager", "bluez", "upower", "power-profiles-daemon", "xdg-utils", "xdg-user-dirs"], "flat": false}, {"g": "Audio", "p": ["pipewire", "pipewire-pulse", "pipewire-alsa", "wireplumber"], "flat": false}, {"g": "Bluetooth audio", "p": ["libspa-0.2-bluetooth"], "flat": false}, {"g": "Real-time priority for audio", "p": ["rtkit"], "flat": false}, {"g": "Portals and passwords", "p": ["xdg-desktop-portal", "xdg-desktop-portal-gtk", "gnome-keyring", "libpam-gnome-keyring"], "flat": false}, {"g": "Apps used by my keybinds and rules", "p": ["ptyxis", "wl-clipboard"], "flat": false}, {"g": "USB drives", "p": ["udisks2", "gvfs", "udiskie"], "flat": false}, {"g": "App store", "p": ["gnome-software", "gnome-software-plugin-deb", "gnome-software-plugin-flatpak", "gnome-software-plugin-fwupd"], "flat": false}, {"g": "AppImage support", "p": ["fuse3", "libfuse2t64"], "flat": false}, {"g": "Qt apps on Wayland", "p": ["qt6-wayland", "libxcb-cursor0"], "flat": false}, {"g": "Icons for GTK apps", "p": ["adwaita-icon-theme"], "flat": false}, {"g": "Extra image formats for Qt and Dux apps", "p": ["kimageformat6-plugins"], "flat": false}, {"g": "Lets the desktop manage printers without root", "p": ["cups-pk-helper"], "flat": false}, {"g": "Fonts", "p": ["fonts-noto-core", "fonts-noto-color-emoji"], "flat": false}, {"g": "Containers", "p": ["podman", "distrobox"], "flat": false}, {"g": "Gaming (stable versions are fine)", "p": ["gamemode", "mangohud"], "flat": false}, {"g": "Simple pop-up menus for game helper scripts", "p": ["zenity"], "flat": false}, {"g": "vulkaninfo, to check the GPU driver", "p": ["vulkan-tools"], "flat": false}, {"g": "Kernel + headers", "p": ["linux-image-amd64", "linux-headers-amd64"], "flat": false}, {"g": "AMD GPU firmware", "p": ["firmware-amd-graphics"], "flat": false}, {"g": "Mesa", "p": ["libgl1-mesa-dri", "libglx-mesa0", "libegl-mesa0", "libgbm1", "mesa-libgallium", "mesa-vulkan-drivers", "mesa-va-drivers", "libgl1-mesa-dri:i386", "libglx-mesa0:i386", "mesa-vulkan-drivers:i386"], "flat": false}, {"g": "Gamescope is only in backports for Trixie", "p": ["gamescope"], "flat": false}], "on": ["NetworkManager.service", "bluetooth.service", "podman.socket"]}, {"n": "20", "id": "desktop", "what": "Umbriel (compositor, by noctalia.dev) + Dux Shell and apps (by Dux Labs).", "pk": [{"g": "From the Dux Labs OBS repos", "p": ["dms", "dux-files", "dux-edit", "dux-search", "dux-calendar", "dux-gop", "dux-icons", "matugen"], "flat": false}, {"g": "Qt apps use Dux colours", "p": ["qt6ct"], "flat": false}, {"g": "Clipboard history, and X11/Windows games on Umbriel", "p": ["cliphist", "xwayland-satellite"], "flat": false}, {"g": "From trixie-backports", "p": ["umbriel", "xdg-desktop-portal-umbriel", "quickshell"], "apt": true}], "on": ["dms.service"]}, {"n": "30", "id": "login", "what": "How you log in (LOGIN in config.env):", "pk": [{"g": "Login screen (LOGIN=dux-greeter)", "p": ["greetd", "dux-greeter", "niri"], "apt": true}], "on": ["greetd"]}, {"n": "40", "id": "config", "what": "Copy files/system/ to / (configs, zram, game sysctls, EAC boot options...) and switch on services.", "pk": [], "on": ["umbriel-monitors.service", "umbriel-resize-on-move.service", "gnome-keyring-daemon.socket"]}, {"n": "50", "id": "snapshots", "what": "Snapper (snapshots of /, one before and after every apt run) + a disk swapfile.", "pk": [{"g": "Installed in the step", "p": ["snapper", "btrfs-progs", "btrfs-assistant"], "apt": true}], "on": ["snapper-timeline.timer", "snapper-cleanup.timer"]}, {"n": "60", "id": "apps", "what": "Steam (Debian), Flatpak apps (Flathub), LACT (GPU tuning, official GitHub .deb).", "pk": [{"g": "Games launcher for non-Steam games", "p": ["io.github.Faugus.faugus-launcher"], "flat": true}, {"g": "ProtonPlus", "p": ["com.vysp3r.ProtonPlus"], "flat": true}, {"g": "Gear Lever", "p": ["it.mijorus.gearlever"], "flat": true}, {"g": "DistroShelf", "p": ["com.ranfdev.DistroShelf"], "flat": true}, {"g": "Web browser and Flatpak permissions editor", "p": ["org.mozilla.firefox", "com.github.tchx84.Flatseal"], "flat": true}, {"g": "Installed in the step", "p": ["steam-installer", "steam-devices", "flatpak", "&&", "rm"], "apt": true}], "on": ["lactd.service"]}, {"n": "70", "id": "security", "what": "Firewall (ufw: block incoming), AppArmor, automatic Debian security updates.", "pk": [{"g": "Installed in the step", "p": ["ufw", "apparmor", "apparmor-utils", "unattended-upgrades"], "apt": true}], "on": ["apparmor.service", "apt-daily.timer", "apt-daily-upgrade.timer", "ufw"]}, {"n": "99", "id": "cleanup", "what": "Remove packages nothing needs any more and clear apt's download cache.", "pk": [], "on": []}], "layers": [{"a": "Base", "b": "Debian 13 trixie", "c": "Debian main, contrib, non-free, non-free-firmware"}, {"a": "Kernel, firmware, Mesa", "b": "Newer for the RX 9070 XT", "c": "trixie-backports (signed kernel)"}, {"a": "Compositor", "b": "Umbriel", "c": "pkg.noctalia.dev (NickH repo)"}, {"a": "Shell and apps", "b": "Dux Modular Shell, Dux Files, Edit, Search, Calendar", "c": "Dux Labs OBS repo; quickshell from backports"}, {"a": "Windows/X11 games", "b": "xwayland-satellite", "c": "Dux Labs OBS repo"}, {"a": "File pickers", "b": "Dux Files (GTK fallback)", "c": "xdg-desktop-portal"}, {"a": "Apt + Flatpak updates", "b": "Dux System Updater (dms system update)", "c": "Dux shell"}, {"a": "Apps + firmware", "b": "GNOME Software (no background downloads)", "c": "Debian + Flathub + fwupd"}, {"a": "Snapshots", "b": "Snapper + Btrfs Assistant", "c": "Debian; snapshot before and after every apt run"}, {"a": "Security", "b": "Secure Boot, lockdown, ufw, AppArmor, daily security updates", "c": "Debian (unattended-upgrades, security only)"}], "config": [{"k": "LACT_VERSION", "v": "0.10.1", "note": "LACT (AMD GPU tuning) isn't in Debian. It comes as a .deb from the official GitHub releases. Pin the version and its sha256 (both shown on the release page)."}, {"k": "SNAPPER_KEEP_HOURLY", "v": "5", "note": "Snapper: how many timeline snapshots to keep"}, {"k": "SNAPPER_KEEP_DAILY", "v": "7", "note": ""}, {"k": "SNAPPER_KEEP_WEEKLY", "v": "0", "note": ""}, {"k": "SNAPPER_KEEP_MONTHLY", "v": "0", "note": ""}, {"k": "SWAPFILE_GB", "v": "20", "note": "Disk swap (on top of zram). The Star Citizen LUG helper wants RAM + disk swap >= 48 GiB and doesn't count zram, so 32 GB RAM needs ~17 GiB. 0 = no swapfile. Skipped if the installer already made at least this much disk swap."}, {"k": "STEAM_REMOTE_PLAY", "v": "yes", "note": "Steam Remote Play (streaming to/from other devices at home): \"yes\" opens its ports in the firewall for your home network only (private IP ranges), \"no\" keeps them closed."}, {"k": "LOGIN", "v": "dux-greeter", "note": "How you log in: \"dux-greeter\" (Dux's login screen, needs niri to draw it) or \"tty\" (text login on tty1, then Umbriel + Dux start; the backup if the greeter breaks)."}], "mime": [{"k": "x-scheme-handler/http", "v": "org.mozilla.firefox.desktop"}, {"k": "x-scheme-handler/https", "v": "org.mozilla.firefox.desktop"}, {"k": "text/html", "v": "org.mozilla.firefox.desktop"}, {"k": "application/xhtml+xml", "v": "org.mozilla.firefox.desktop"}, {"k": "application/pdf", "v": "org.mozilla.firefox.desktop"}, {"k": "image/png", "v": "org.mozilla.firefox.desktop"}, {"k": "image/jpeg", "v": "org.mozilla.firefox.desktop"}, {"k": "image/webp", "v": "org.mozilla.firefox.desktop"}, {"k": "image/gif", "v": "org.mozilla.firefox.desktop"}, {"k": "image/svg+xml", "v": "org.mozilla.firefox.desktop"}, {"k": "application/vnd.debian.binary-package", "v": "org.gnome.Software.desktop"}], "portals": [{"k": "default", "v": "umbriel;gtk"}, {"k": "org.freedesktop.impl.portal.FileChooser", "v": "dfiles;gtk"}, {"k": "org.freedesktop.impl.portal.Secret", "v": "gnome-keyring"}], "pins": [{"p": ["quickshell", "quickshell-git"], "why": "Dux Labs says their OBS quickshell for Debian is deprecated and to use Debian's (trixie-backports) instead. This stops apt from swapping to the OBS one."}, {"p": ["gdm3", "sddm", "lightdm", "lxdm", "slim", "noctalia*", "luciole*"], "why": "Recommended packages are installed. This makes sure none of them can bring in another login screen or shell: Umbriel + Dux stay the only desktop."}], "eac": ["lockdown=integrity", "iommu.passthrough=0", "intel_iommu=on", "sysctl.kernel.kexec_load_disabled=1"], "sysctl": [{"k": "vm.max_map_count", "v": "1048576"}], "zram": [{"k": "zram-size", "v": "ram"}, {"k": "compression-algorithm", "v": "zstd"}], "modules": ["ntsync"], "login": "dux-greeter", "date": "11 Dec 2026"};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const chips = list => '<div class="chips">' + list.map(p => '<code>' + esc(p) + '</code>').join('') + '</div>';
-const NAMES = {apt: 'Apt + base', eac: 'Anti-cheat', lact: 'LACT', dux: 'Dux', files: 'System files'};
+const NAMES = {desktop: 'Umbriel + Dux', config: 'System files', apps: 'Steam, Flatpaks, LACT'};
 const nice = id => NAMES[id] || id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-const count = s => s.pk.reduce((n, g) => n + (g.g.startsWith('Only with') ? 0 : g.p.length), 0);
+const count = s => s.pk.reduce((n, g) => n + g.p.length, 0);
 
 let apt = 0, flat = 0;
-for (const s of D.steps) for (const g of s.pk) { if (g.g.startsWith('Only with')) continue; if (s.n === '80' && !g.apt) flat += g.p.length; else apt += g.p.length; }
+for (const s of D.steps) for (const g of s.pk) { if (g.flat) flat += g.p.length; else apt += g.p.length; }
 $('figs').innerHTML = [
   [D.steps.length, 'steps'], [apt, 'apt packages'], [flat, 'Flatpaks'],
   [D.login === 'tty' ? 'Text login' : 'Dux Greeter', 'login, then Umbriel + Dux', 'w']
@@ -197,7 +201,7 @@ $('config').tBodies[0].innerHTML = D.config.map(c =>
 
 $('login').innerHTML = D.login === 'tty'
   ? '<h3>Text login on screen 1</h3><p>Log in on the text screen, and Umbriel starts with Umbriel\'s own start command. Dux starts with it. No graphical greeter, so no black screen at login.</p><p class="g">Rescue: Ctrl+Alt+F3 gives a plain text screen. Switch with <code>LOGIN</code> in config.env.</p>'
-  : '<h3>Dux Greeter</h3><p>Graphical login (greetd, drawn by niri). Didn\'t start on this PC yet; set <code>LOGIN="tty"</code> to go back.</p>';
+  : '<h3>Dux Greeter</h3><p>Dux\'s graphical login screen on greetd. niri only draws the login screen; after login the session is Umbriel + Dux.</p><p class="g">Black screen? Ctrl+Alt+F3, set <code>LOGIN="tty"</code> in config.env, run <code>sudo ./install.sh 30-login</code>, reboot.</p>';
 
 $('pins').innerHTML = D.pins.map(p => '<div class="panel" style="margin-bottom:10px">' + chips(p.p) + '<p class="g">' + esc(p.why) + '</p></div>').join('');
 
@@ -217,6 +221,7 @@ $('eac').innerHTML = D.eac.map(a => '<code>' + esc(a) + '</code>').join('');
 const mem = [...D.zram.map(z => ['zram ' + z.k, z.v]), ...D.sysctl.map(s => [s.k, s.v])];
 const swap = D.config.find(c => c.k === 'SWAPFILE_GB');
 if (swap) mem.push(['Disk swapfile', swap.v + ' GiB']);
+for (const m of D.modules) mem.push(['Loaded at boot', m]);
 $('mem').tBodies[0].innerHTML = mem.map(([k, v]) => '<tr><td><code>' + esc(k) + '</code></td><td><strong style="white-space:nowrap">' + esc(v) + '</strong></td></tr>').join('');
 
 $('gen').textContent = 'Generated from the repo on ' + D.date + ' by tools/overview.py.';

@@ -47,9 +47,9 @@ Steam asks you to accept its licence once. Then reboot.
 
 ## 3. First boot
 
-Log in on the text screen. Umbriel and Dux start straight away. Then run `./check.sh` in a terminal (`Super+T`). Everything should say OK.
+Before rebooting, set up the Dux Greeter once as your user (one command per line): `dms-greeter install`, `dms-greeter sync`, `dms-greeter status`. Then reboot, log in on the Dux login screen, and run `./check.sh` in a terminal (`Super+T`). Everything should say OK.
 
-Other text screens (Ctrl+Alt+F3) stay plain, for fixing things.
+Text screens (Ctrl+Alt+F3) stay available for fixing things. Black screen at login: see "Dux Greeter" below.
 
 **Used Ventoy to install?** Remove Ventoy's Secure Boot (MOK) key afterwards, or Easy Anti-Cheat won't run. Check with `mokutil --list-enrolled`. If Ventoy's is the only key there, run `sudo mokutil --reset`, pick a one-time password, reboot and confirm in the blue MOK screen.
 
@@ -65,18 +65,24 @@ One tool per job, so nothing fights over the same thing.
 | --- | --- |
 | Windows, workspaces | Umbriel |
 | Bar, launcher, notifications, clipboard, lock screen, password pop-ups (polkit) | Dux Shell |
-| Login | Text login on tty1 that starts Umbriel + Dux (default), or Dux Greeter (`LOGIN` in `config.env`) |
+| Login | Dux Greeter (default; niri only draws the login screen), or text login on tty1 as backup (`LOGIN` in `config.env`) |
 | Screen sharing, open/save dialogs | Portals: Umbriel, Dux Files, GTK as fallback |
 | USB drives | udisks2 + udiskie (auto-mount), gvfs |
 | Default apps | Firefox (links, web pages, PDFs, images), Dux Files (folders), Dux Edit (text), GNOME Software (`.deb`). Set in `files/system/etc/xdg/mimeapps.list` |
 | Saved passwords | GNOME Keyring |
 | Network / Bluetooth / sound | NetworkManager / BlueZ / PipeWire |
-| App installs and updates | GNOME Software (apt + Flatpak + firmware), or `apt` in a terminal |
+| Updates | Dux System Updater (apt + Flatpak), GNOME Software (installing apps, firmware), unattended-upgrades (daily security fixes) |
 | Snapshots | Snapper + Btrfs Assistant (visual) |
 
 Don't add a second one of these (for example mako or polkit-gnome), or they'll clash.
 
 ---
+
+## Security and gaming tweaks
+
+- **Automatic security updates:** `unattended-upgrades`, daily, Debian security fixes only (`/etc/apt/apt.conf.d/52debian-umbriel-unattended`). Backports (kernel, Mesa) and Flatpaks still update through Dux's updater.
+- **NTSYNC:** the `ntsync` kernel module loads at boot so Proton can use it (as Fedora 44 does). `./check.sh` shows if `/dev/ntsync` exists.
+- **GameMode:** add `gamemoderun %command%` to a game's Steam launch options to use it.
 
 ## Overview page
 
@@ -89,7 +95,7 @@ Don't add a second one of these (for example mako or polkit-gnome), or they'll c
 | Update apt + Flatpak | Dux's System Updater panel, or `dms system update` |
 | Firmware updates | `fwupdmgr get-updates`, then `fwupdmgr update` (or GNOME Software's Updates tab) |
 | Apply repo changes | `git pull && sudo ./install.sh` |
-| Run one step | `sudo ./install.sh 40-dux` |
+| Run one step | `sudo ./install.sh 20-desktop` |
 | List snapshots | `sudo snapper -c root list` |
 | Add an AppImage | Open it with Gear Lever |
 | App only on another distro | Make a container in DistroShelf (distrobox) |
@@ -102,19 +108,13 @@ GNOME Software doesn't download updates in the background (it would fight Dux's 
 
 | Step | Does |
 | --- | --- |
-| `00-apt` | Debian sources: main, contrib, non-free, non-free-firmware (also for backports, updates, security), backports, recommended packages on (no other login screen allowed), 32-bit, base packages, GNOME Software (apt + Flatpak + firmware updates), AppImage support, podman + distrobox, zenity |
-| `10-backports` | Kernel, AMD firmware, Mesa (64 + 32-bit), gamescope from backports |
-| `20-steam` | Steam + `steam-devices` (controller rules) from Debian, with all its recommended 64/32-bit libraries |
-| `30-umbriel` | Umbriel + screen-sharing portal, from Noctalia's apt repo |
-| `40-dux` | Quickshell (backports) + Dux Shell and apps (Files, Edit, Search, Calendar, GOP, icons) from Dux Labs' OBS repos |
-| `45-login` | How you log in: text login on tty1 (default) or Dux Greeter |
-| `50-files` | Copies `files/system/` to `/` (incl. zram swap = RAM size, and `vm.max_map_count` for games), enables my Umbriel helper services, podman |
-| `60-eac` | Epic's Debian kernel options, then `update-grub` |
-| `70-snapper` | Snapper + Btrfs Assistant on `/`, hourly/daily snapshots, snapshot before/after every apt run |
-| `75-swap` | 20 GiB swapfile in its own Btrfs subvolume (for Star Citizen), skipped if you already have disk swap |
-| `80-flatpak` | Flathub + apps in `packages/flatpaks.txt` (Faugus, ProtonPlus, Gear Lever, DistroShelf, Firefox, Flatseal) |
-| `90-security` | ufw (block incoming), AppArmor |
-| `95-lact` | LACT `.deb` from GitHub, checked by sha256 |
+| `10-system` | Debian sources (main, contrib, non-free, non-free-firmware, backports), apt pins and auto security updates, 32-bit, base packages (`packages/base.txt`), kernel + AMD firmware + Mesa + gamescope from backports (`packages/backports.txt`), NetworkManager takes over the network, Bluetooth, podman |
+| `20-desktop` | Umbriel + its portal and quickshell (backports), Dux Shell and apps from Dux Labs' OBS repos (`packages/dux.txt`), Dux starts with every Umbriel session |
+| `30-login` | Dux Greeter (default, niri draws it) or text login on tty1 (`LOGIN` in `config.env`) |
+| `40-config` | Copies `files/system/` to `/` (Umbriel config, portals, default apps, zram = RAM, game sysctls, NTSYNC, EAC boot options), runs `update-grub`, enables my Umbriel helper services and GNOME Keyring |
+| `50-snapshots` | Snapper + Btrfs Assistant, hourly/daily snapshots and one before/after every apt run; swapfile (`SWAPFILE_GB`) in its own subvolume |
+| `60-apps` | Steam (Debian), Flathub apps (`packages/flatpaks.txt`), LACT `.deb` from GitHub checked by sha256 |
+| `70-security` | ufw (block incoming; Steam Remote Play on the home network if `STEAM_REMOTE_PLAY="yes"`), AppArmor, unattended-upgrades |
 | `99-cleanup` | `autoremove`, `clean` |
 
 Change packages in `packages/*.txt`, versions in `config.env`.
@@ -159,28 +159,20 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 
 - **Epic's Debian page** blocked my fetch. The EAC options match what was checked earlier.
 
-## Switching an install from Noctalia back to Dux
+## Dux Greeter (default login)
 
-On the Debian PC, after pulling the new version:
+Dux's login screen runs on greetd. Dux doesn't support Umbriel for drawing it, so niri draws the login screen only; after login you get Umbriel + Dux. It failed at first because niri wasn't installed.
+
+First time, after `sudo ./install.sh 30-login`, run as your user (one per line):
 
 ```bash
-cd ~/debian-umbriel && git pull
-sudo apt purge noctalia noctalia-greeter
-sudo ./install.sh 00-apt 30-umbriel 40-dux 45-login 50-files 99-cleanup
+dms-greeter install
+dms-greeter sync
+dms-greeter status
 sudo reboot
 ```
 
-## Trying Dux Greeter (optional)
-
-On my PC it crash-looped: niri couldn't get control of the GPU ("Unable to become drm master"). To test whether it works now, set `LOGIN="dux-greeter"` in `config.env`, then:
-
-```bash
-sudo ./install.sh 45-login
-dms-greeter install --yes && dms greeter sync
-sudo reboot
-```
-
-If it fails, set `LOGIN="tty"`, run `sudo ./install.sh 45-login` and reboot.
+**Black screen?** Press Ctrl+Alt+F3, log in, set `LOGIN="tty"` in `config.env`, run `sudo ./install.sh 30-login` (turns greetd off, text login starts Umbriel) and reboot.
 
 ## Sources
 

@@ -1,5 +1,5 @@
 # System-wide default apps (users can override in ~/.config/mimeapps.list).
-# Folders (Dux Files) and text (Dux Edit) are added by steps/50-files.sh.
+# Folders (Dux Files) and text (Dux Edit) are added by steps/40-config.sh.
 [Default Applications]
 # Links and web pages: Firefox (Flatpak)
 x-scheme-handler/http=org.mozilla.firefox.desktop

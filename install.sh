@@ -3,7 +3,7 @@
 # Safe to run again: each step skips or redoes work without breaking things.
 #
 #   sudo ./install.sh              run every step in order
-#   sudo ./install.sh 40-dux          run one step (name from steps/, without .sh)
+#   sudo ./install.sh 20-desktop      run one step (name from steps/, without .sh)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -33,6 +33,6 @@ cat <<'DONE'
 All done. Next:
   1. Reboot.
   2. Run ./check.sh (no sudo) to confirm kernel, Mesa and EAC settings.
-  3. Set up the login screen once (see README, "First boot").
+  3. First time with the Dux Greeter: see README, "Dux Greeter".
 Log: /var/log/debian-umbriel-install.log
 DONE

@@ -5,8 +5,8 @@
 #   ./tools/add-missing-recommends.sh --yes   install it (asks for sudo)
 # Your "manually installed" marks are kept, so 'apt autoremove' still works as before.
 set -euo pipefail
-[ -e /etc/apt/apt.conf.d/99-no-recommends ] && { echo "Run 'sudo ./install.sh 00-apt' first."; exit 1; }
-[ -e /etc/apt/preferences.d/no-other-login ] || { echo "Run 'sudo ./install.sh 00-apt' first."; exit 1; }
+[ -e /etc/apt/apt.conf.d/99-no-recommends ] && { echo "Run 'sudo ./install.sh 10-system' first."; exit 1; }
+[ -e /etc/apt/preferences.d/no-other-login ] || { echo "Run 'sudo ./install.sh 10-system' first."; exit 1; }
 
 mapfile -t ALL < <(dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' | awk '$1=="ii"{print $2}')
 

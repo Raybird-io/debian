@@ -1,0 +1,10 @@
+# Automatic security updates (unattended-upgrades), package installed by steps/70-security.sh.
+# Daily, Debian security fixes only. Everything else (apt + Flatpak) stays with Dux's updater.
+# Snapper's apt hook snapshots these runs too. Log: /var/log/unattended-upgrades/
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Debian,codename=${distro_codename},label=Debian-Security";
+  "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};

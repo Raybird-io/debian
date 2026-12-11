@@ -25,7 +25,7 @@ LAYERS = [
     ("Apt + Flatpak updates", "Dux System Updater (dms system update)", "Dux shell"),
     ("Apps + firmware", "GNOME Software (no background downloads)", "Debian + Flathub + fwupd"),
     ("Snapshots", "Snapper + Btrfs Assistant", "Debian; snapshot before and after every apt run"),
-    ("Security", "Secure Boot, ufw, AppArmor, lockdown", "Debian"),
+    ("Security", "Secure Boot, lockdown, ufw, AppArmor, daily security updates", "Debian (unattended-upgrades, security only)"),
 ]
 
 
@@ -61,9 +61,6 @@ def groups(path):
     return [(t or "Other", p) for t, p in out]
 
 
-LISTS = {"00": "base.txt", "10": "backports.txt", "40": "dux.txt", "80": "flatpaks.txt"}
-
-
 def steps():
     out = []
     for f in sorted((REPO / "steps").glob("[0-9][0-9]-*.sh")):
@@ -75,23 +72,23 @@ def steps():
         for m in re.finditer(r"(?:apt_install|apt-get install) ([^\n]+)", text):
             args = strip(m.group(1))
             g = "From trixie-backports" if "trixie-backports" in args else "Installed in the step"
-            if num == "45":
-                g = "Only with LOGIN=dux-greeter"
+            if num == "30":
+                g = "Login screen (LOGIN=dux-greeter)"
             for w in args.split():
                 if not w.startswith(("-", "$", '"$')) and w != "trixie-backports":
                     inline.setdefault(g, []).append(w)
         on = []
         for m in re.finditer(r"systemctl (?:--global )?(enable|add-wants)(?: --now)? ([^\n|&]+)", text):
-            on += [w for w in m.group(2).split() if w.endswith((".service", ".socket", ".timer")) or w == "apparmor.service"]
+            on += [w for w in m.group(2).split() if not w.startswith("-") and w != "umbriel-session.target"]
         if "ufw --force enable" in text:
             on.append("ufw")
         pk = []
-        if num in LISTS:
-            pk = [{"g": g, "p": p} for g, p in groups(REPO / "packages" / LISTS[num])]
+        for lst in re.findall(r"list (\w+\.txt)", text):  # package lists the step installs
+            pk += [{"g": g, "p": p, "flat": lst == "flatpaks.txt"} for g, p in groups(REPO / "packages" / lst)]
         for g, p in inline.items():
             pk.append({"g": g, "p": p, "apt": True})
         out.append({"n": num, "id": name, "what": what, "pk": pk,
-                    "on": list(dict.fromkeys(w for w in on if w != "umbriel-session.target"))})
+                    "on": list(dict.fromkeys(on))})
     return out
 
 
@@ -148,6 +145,7 @@ data = {
     "eac": eac(),
     "sysctl": ini(SYS / "etc/sysctl.d/80-gaming.conf"),
     "zram": ini(SYS / "etc/systemd/zram-generator.conf"),
+    "modules": [m for f in sorted((SYS / "etc/modules-load.d").glob("*.conf")) for m in map(strip, f.read_text().splitlines()) if m],
     "login": login,
     "date": datetime.date.today().strftime("%-d %b %Y"),
 }

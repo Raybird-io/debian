@@ -1,6 +1,6 @@
 # From the Dux Labs OBS repos (home:duxlabs-dev:dms and home:duxlabs-dev:dux-repo, Debian_13).
-# quickshell comes from Debian trixie-backports (Dux docs say so), handled in steps/40-dux.sh.
-# The login screen (dux-greeter + niri) is optional: steps/45-login.sh and LOGIN in config.env.
+# quickshell comes from Debian trixie-backports (Dux docs say so), installed in steps/20-desktop.sh.
+# The login screen (dux-greeter + niri): steps/30-login.sh, LOGIN in config.env.
 dms
 dux-files
 dux-edit

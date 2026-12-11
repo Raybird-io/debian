@@ -28,7 +28,7 @@
 
 # Windows
 "Mod+Q"       = "window-close"
-"Mod+MouseMiddle"       = "window-toggle-maximize"
+"Mod+MouseMiddle"     = { action = "window-cycle-primary-extent", repeat = false }
 "Mod+Shift+MouseMiddle" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+V" = "window-toggle-floating"
 "Mod+R"       = "window-cycle-primary-extent"
