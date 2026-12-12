@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Packages
+GenericName=Package Manager
+Comment=See, install and remove apt packages
+Exec=kpkg %f
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+Keywords=apt;deb;install;remove;repository;
+MimeType=application/vnd.debian.binary-package;
+StartupWMClass=kpkg

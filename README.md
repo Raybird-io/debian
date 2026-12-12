@@ -71,6 +71,7 @@ One tool per job, so nothing fights over the same thing.
 | Default apps | Firefox (links, web pages, PDFs, images), Dux Files (folders), Dux Edit (text), GNOME Software (`.deb`). Set in `files/system/etc/xdg/mimeapps.list` |
 | Saved passwords | GNOME Keyring |
 | Network / Bluetooth / sound | NetworkManager / BlueZ / PipeWire |
+| Seeing / installing / removing apt packages | Packages app (`kpkg`, my own, see below) |
 | Updates | Dux System Updater (apt + Flatpak), GNOME Software (installing apps, firmware), unattended-upgrades (daily security fixes) |
 | Snapshots | Snapper + Btrfs Assistant (visual) |
 
@@ -140,6 +141,18 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 - **Not covered:** apps that draw their own picker, for example older GTK3 apps that don't use the portal, and Steam's own dialogs. There's no supported switch to force them; GTK's `GTK_USE_PORTAL`/`GDK_DEBUG=portals` are debug options, so I left them out.
 - **Colours:** turn on GTK and Qt app theming in Dux's settings (Themes). Qt apps follow it through `qt6ct` (`QT_QPA_PLATFORMTHEME=qt6ct`, set by the recipe).
 
+## Packages app (kpkg)
+
+My own small apt app, because GNOME Software hides `.deb`s without app info (VS Code, Claude) and Synaptic can't open on Wayland. **Untested on my hardware.**
+
+- **My packages:** only what I installed on purpose (`apt-mark showmanual`), with version, size and where it came from: Debian, Backports, Security, a third-party repo, or a local `.deb`. Click one to see what it needs and what needs it.
+- **Find & install:** searches all of apt.
+- **Repositories:** every file in `/etc/apt/sources.list.d`, third-party ones highlighted.
+- **Remove / Purge / Clean up unused / Install a .deb file.** Before anything changes, it shows what apt will install or remove (a dry run, no password).
+- Safe by design: the app runs as me. Only `/usr/local/libexec/kpkg-helper` runs as root, through `pkexec` (Dux asks for my password), and it does only update, install, remove, purge, autoremove and install-file.
+- Colours follow Dux Shell live (`~/.cache/dms/dms-colors.json`).
+- Start it from the launcher ("Packages") or `kpkg`. `kpkg file.deb` opens a `.deb` straight into the install step.
+
 ## Good to know
 
 - **Swap:** zram (same size as RAM) is used first, and disk swap is overflow. It's sized for the Star Citizen LUG helper: RAM + disk swap ≥ 48 GiB, since it doesn't count zram. Change `SWAPFILE_GB` in `config.env`. Hibernation won't work (EAC's lockdown blocks it).
@@ -152,6 +165,7 @@ Change packages in `packages/*.txt`, versions in `config.env`.
 - **AppImages:** if one won't start, try `./App.AppImage --appimage-extract-and-run`.
 - **Rollback:** Snapper undoes apt changes. There's no "boot the previous system" like Bazzite.
 - **Video and email:** no default player or mail app is set. Install one, then right-click a file → Open With → set as default, or add a line to `mimeapps.list`.
+- **Dux workspace widget (temporary fix):** Dux sends `umbriel msg workspace-switch 2 --output DP-1`, but Umbriel 1.0.0 needs `--index 2`. `/usr/local/bin/umbriel` rewrites only that one command and passes everything else to `/usr/bin/umbriel`. Delete it (and its line in `steps/40-config.sh`) once Dux is fixed.
 
 ## Not confirmed yet
 

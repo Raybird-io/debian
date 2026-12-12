@@ -41,8 +41,7 @@ xdg-desktop-portal-gtk
 gnome-keyring
 libpam-gnome-keyring
 
-# Apps used by my keybinds and rules
-ptyxis
+# Clipboard tool used by my keybinds
 wl-clipboard
 
 # USB drives: mounting (udisks2), file-manager access (gvfs), auto-mount + tray (udiskie,
@@ -90,3 +89,16 @@ mangohud
 zenity
 # vulkaninfo, to check the GPU driver (check.sh uses it)
 vulkan-tools
+
+# Packages app (kpkg, my own: files/system/usr/local/lib/kpkg). Runs as me, changes go
+# through pkexec + /usr/local/libexec/kpkg-helper. Qt Quick + Material style in Dux colours.
+pkexec
+python3-apt
+python3-pyside6.qtcore
+python3-pyside6.qtgui
+python3-pyside6.qtqml
+python3-pyside6.qtquick
+python3-pyside6.qtquickcontrols2
+qml6-module-qtquick-controls
+qml6-module-qtquick-layouts
+qml6-module-qtquick-dialogs

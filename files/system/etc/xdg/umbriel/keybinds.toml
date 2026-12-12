@@ -4,7 +4,7 @@
 [keybinds]
 
 # Apps
-"Mod+T" = "spawn ptyxis"
+"Mod+T" = "spawn ghostty"
 "Mod+B" = "spawn xdg-open https://"
 "Mod+E" = "spawn xdg-open ."
 

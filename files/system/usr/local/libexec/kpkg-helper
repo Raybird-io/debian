@@ -1,0 +1,42 @@
+#!/bin/bash
+# kpkg-helper: the only part of the Packages app that runs as root (through pkexec).
+# It does a few fixed apt jobs and nothing else. The app itself always runs as you.
+#
+#   kpkg-helper update
+#   kpkg-helper install|remove|purge PACKAGE...
+#   kpkg-helper autoremove
+#   kpkg-helper install-file /path/to/file.deb
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+
+die() { echo "kpkg-helper: $*" >&2; exit 2; }
+[ "$(id -u)" -eq 0 ] || die "must run as root (through pkexec)"
+[ $# -ge 1 ] || die "no action given"
+
+# -y answers yes, but apt still refuses to remove essential packages.
+# Config files you changed are kept (confold), new defaults are used otherwise (confdef).
+APT=(apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+
+check_names() {
+  [ $# -ge 1 ] || die "no package names given"
+  local p
+  for p in "$@"; do
+    [[ $p =~ ^[a-z0-9][a-z0-9+.-]+(:[a-z0-9]+)?$ ]] || die "not a package name: $p"
+  done
+}
+
+action=$1; shift
+case "$action" in
+  update)     apt-get update ;;
+  install)    check_names "$@"; "${APT[@]}" install -- "$@" ;;
+  remove)     check_names "$@"; "${APT[@]}" remove -- "$@" ;;
+  purge)      check_names "$@"; "${APT[@]}" purge -- "$@" ;;
+  autoremove) "${APT[@]}" autoremove --purge ;;
+  install-file)
+    [ $# -eq 1 ] || die "give exactly one .deb file"
+    f=$(realpath -e -- "$1") || die "file not found: $1"
+    [[ $f == *.deb && -f $f ]] || die "not a .deb file: $f"
+    "${APT[@]}" install -- "$f" ;;
+  *) die "unknown action: $action" ;;
+esac

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Packages app (runs as you; installs/removes through pkexec + kpkg-helper).
+exec /usr/bin/python3 -I /usr/local/lib/kpkg/kpkg.py "$@"

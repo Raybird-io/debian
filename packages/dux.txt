@@ -14,3 +14,5 @@ qt6ct
 # Clipboard history, and X11/Windows games on Umbriel
 cliphist
 xwayland-satellite
+# Terminal (Super+T): Ghostty, Dux's first-choice terminal, from the dux-repo OBS repo
+ghostty
